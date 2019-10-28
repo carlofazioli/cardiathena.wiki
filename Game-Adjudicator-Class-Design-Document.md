@@ -35,4 +35,7 @@ Cards Passed - a dictionary keeping track of which cards each player passed on. 
 
 Play Card - the current player from the game state is given their legal cards and makes their choice based on their AI
 
+Encoding: 52 entry vector was mentioned... Is that like which cards were played during each state?
+
+
 # Etc...
