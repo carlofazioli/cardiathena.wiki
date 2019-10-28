@@ -6,7 +6,7 @@ The Game Adjudicator class is basically an input-output function which takes a c
 
 ## State
 
-What is the encoding for the state?
+Player hands - a dictionary holding each players hand represented as an array
 
 ## Action(s)
 
