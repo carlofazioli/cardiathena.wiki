@@ -50,7 +50,8 @@ Element 0 of the vector is the probability of playing the 2 of clubs, element 1 
 
 In this case all illegal moves have a probability of 0, the only legal moves left have a non zero estimated probability of playing that particular card that trick. 
 
-this would be convenient because it standardizes the information we want to save eg ever round will have 4 (players) x 13 (tricks) of these vectors 
+this would be convenient because it bundles and standardizes the information we want to save e.g. every round will have 4 (players) x 13 (tricks) of these standard vectors.
+
 ***
 
 
