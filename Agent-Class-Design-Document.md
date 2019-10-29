@@ -1,1 +1,23 @@
-Fill this in!
+# Purpose
+
+Agents receive the information they should have access to and makes an action based on their decision-making process. This action is sent back to the adjudicator which uses it to determine the next game state.
+
+# Agents
+
+## Base Agent
+
+A basic agent that sets up the structure for all future agents.
+
+## Random Agent
+
+An agent that makes a random decision based on available legal moves.
+
+# Stretch Goals
+
+## Card Counting Agent
+
+An agent that keeps track of which cards have already been played and uses statistics to determine the best action.
+
+## Learning Agent
+
+An agent that will use prior knowledge built using game data and updated knowledge from the games it plays to determine the best action.
