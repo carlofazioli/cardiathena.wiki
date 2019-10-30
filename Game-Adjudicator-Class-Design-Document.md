@@ -42,9 +42,9 @@ Encoding: 52 entry vector was mentioned... Is that like which cards were played 
 
 here is what I meant by 52 vector for the action. You can use the structure hearts has to your advantage. Every card in a 52 card deck will has to be played in a round since we don't allow incomplete games.  
 
-Suppose you have any trick and hand like this ![hearts state](https://github.com/c-to-the-fazzy/cardiathena/blob/master/State.png)
+Suppose you have any trick and hand like this ![hearts state](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/State.png)
 
-The action vector that represents all of actions you could take could look something like this ![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/Action%20Vector.png)
+The action vector that represents all of actions you could take could look something like this ![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Action%20Vector.png)
 
 Element 0 of the vector is the probability of playing the 2 of clubs, element 1 is the 3 of clubs and so on. 
 
