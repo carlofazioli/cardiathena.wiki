@@ -4,20 +4,15 @@ Agents receive the information they should have access to and makes an action ba
 
 # Agents
 
-## Base Agent
+Agents receive (masked) [states](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#state) from the [game adjudicator](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document).  
 
-A basic agent that sets up the structure for all future agents.
+Agents return [actions](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#actions).
 
-## Random Agent
+## Types 
 
-An agent that makes a random decision based on available legal moves.
-
-# Stretch Goals
-
-## Card Counting Agent
-
-An agent that keeps track of which cards have already been played and uses statistics to determine the best action.
-
-## Learning Agent
-
-An agent that will use prior knowledge built using game data and updated knowledge from the games it plays to determine the best action.
+The scope of this project supports the development of several types of agents:
+* Base Agent: A basic agent that sets up the structure for all future agents.
+* Random Agent: An agent that makes a random decision based on available legal moves.
+* Stretch Goals:
+    * Card Counting Agent: An agent that keeps track of which cards have already been played and uses statistics to determine the best action.
+    * Learning Agent: An agent that will use prior knowledge built using game data and updated knowledge from the games it plays to determine the best action.
