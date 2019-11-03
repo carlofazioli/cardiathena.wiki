@@ -1,10 +1,10 @@
-### GMU ARGO
+# GMU ARGO
 The Argo cluster consists of 84 nodes with over 1600 CPU cores and 44 GPUs. Preinstalled software is managed by a system called environment modules. 
 
 ## Slurm
 Slurm is Argo's resource manager/job scheduler. Programs that users want to run are submitted to slurm as jobs on the head node. Slurm is able to schedule the jobs to run on the nodes using a shell script.
 
-# Parameters 
+### Parameters 
 Partition: Specify priority level by length of time to run, type of node (normal or big mem (>=40GB)), and gpu.
 Priority level : LoPri = up to 5 days, HiPri = up to 12 hours
 
