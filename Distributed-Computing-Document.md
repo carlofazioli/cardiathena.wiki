@@ -13,11 +13,11 @@ Array Job: A program is ran independently many times. Example that was given was
 Parallel processes: Allows multiple programs to communicate with each other through sockets. Multiple MPI libraries available.
 
 ## Storage
-Two options here: Home directory(on the head node) can store up to 50GB with no time limit. %SCRATCH directory available with unlimited storage however a 120 day time limit is imposed. Jobs can not write to home and home is read only from the compute nodes.
+Two options here: Home directory(on the head node) can store up to 50GB with no time limit. %SCRATCH directory available with unlimited storage however a 120 day time limit is imposed. Jobs can not write to home from a compute node.
 
 ## Containers and Orchestrators
 Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
-There isn't any container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
+There isn't acontainer orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
 
 
 
