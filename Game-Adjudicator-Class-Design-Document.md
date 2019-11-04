@@ -140,7 +140,7 @@ Basic idea: Find the leader, change states of his winning cards, assign them as 
 
 NOTE: 
 
-Waiting on specifics ( Carlo :-) )
+Waiting on specifics
 
 Need to expand this section
 
