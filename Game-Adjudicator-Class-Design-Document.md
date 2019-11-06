@@ -165,7 +165,7 @@ For CW, CCW, and straight passes, the adjudicator will handle the cards passed b
     4. TBD (Is there game state saving during this?)
 2. **Following tricks** — Player who collected the last trick leads the next.
     1. **Following Trick** for a Player
-    2. Adjudicator calls **Send Legal Cards ** for all remaining players.
+    2. Adjudicator calls **Send Legal Cards** for all remaining players.
     3. The player attempts to play a card, uses Adjudicator function **Received Card**.
     4. TBD (Is there game state saving during this?)
 
@@ -180,7 +180,7 @@ For CW, CCW, and straight passes, the adjudicator will handle the cards passed b
 
 # **Adjudicator Algorithm**
 
-The Adjudicator itself, it uses the **Adjudicator Functions**, the **Initial State** algorithms, the **After Dealing ** functions and the **End of Round Phase** functions.
+The Adjudicator itself, it uses the **Adjudicator Functions**, the **Initial State** algorithms, the **After Dealing** functions and the **End of Round Phase** functions.
 
 The Adjudicator algorithm is a while loop that will loop until the score for one player reaches 100. Inside the loop:
 
