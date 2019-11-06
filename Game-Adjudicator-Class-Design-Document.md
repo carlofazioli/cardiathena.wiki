@@ -164,17 +164,17 @@ For CW, CCW, and straight passes, the adjudicator will handle the cards passed b
     3. The player attempts to play a card, uses Adjudicator function **Received Card**.
     4. TBD (Is there game state saving during this?)
 2. **Following tricks** — Player who collected the last trick leads the next.
-    5. **Following Trick** for a Player
-    6. Adjudicator calls **Send Legal Cards ** for all remaining players.
-    7. The player attempts to play a card, uses Adjudicator function **Received Card**.
-    8. TBD (Is there game state saving during this?)
+    1. **Following Trick** for a Player
+    2. Adjudicator calls **Send Legal Cards ** for all remaining players.
+    3. The player attempts to play a card, uses Adjudicator function **Received Card**.
+    4. TBD (Is there game state saving during this?)
 
 
 # **End of Round Phase**
 
 **Update Score** — This is the last move of the round before resetting the Game Deck State. This will scan the part of the Game State Deck where all the hearts and the Queen of Spades are located.  The adjudicator will update the scores of the player by assigning the player with the queen of spades 13 points and the players with hearts each point earns one point. 
 
-**Game Over —** scan the score list and if any player has 100 points or more. Then the game is stopped and the player with the lowest score is found. This can be a boolean function that can be used with a while loop. That way a whole game can play through. 
+**Game Over** — scan the score list and if any player has 100 points or more. Then the game is stopped and the player with the lowest score is found. This can be a boolean function that can be used with a while loop. That way a whole game can play through. 
 
 **Reset Game** — Reset the game 
 
