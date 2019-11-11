@@ -9,35 +9,6 @@ It can be useful to break the game state into functional components.  Several co
 * [Game Logic](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): whose turn is it, what card led the trick, etc
 * [Score](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round
 
-## Card Deck
-
-We can record the state of all cards in the game using the following encoding.  
-
-1. Let us settle a commonly-used ordering convention: grouping the cards by rank order `2-A` and alphabetical suit order `CDHS`.  
-
-2. Let's also consider the possible 'locations' within a game that a given heart can be, and give an integer encoding to each location:
-    * In a player hand - encoded by `1-4`
-    * In a player's won tricks - encoded by `11-14`
-    * Played in the table in the current trick - encoded by `21-24`
-
-3. By placing these location encodings into a `52-`vector, we can encode the complete location state of the deck of cards.  For example, the vector `[ 13, 2, 1, 24, ...]` would denote that:
-    * The `2C` is in Player 3's won tricks
-    * The `3C` is in Player 2's hand
-    * The `4C` is in Player 1's hand
-    * The `5C` is in the current trick, and was played by Player 4
-    * etc...
-
-4. When showing this state to an [agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document), the hands of other players needs to be masked out.  We can accomplish this by adding another location encoding:
-    * Hidden information - encoded by `0`
-Thus, to extend the example above, when the state vector `[ 13, 2, 1, 24, ...]` is shown to Player 1, the data regarding the `3C` (which is in Player 2's hand) will be 'masked out' to `0`: `[ 13, 0, 1, 24, ...]`
-
----
-
-Note that it is possible to reduce the number of game logic state variables by leveraging structure in the deck state vector.  
-* Player hands are encoded into the deck state
-* Legal cards can be inferred from the (masked) deck state: by looking at the first trick card played, an [agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) can determine the leading suit
-* The trick is encoded into the deck state
-* The trick number is implied by the number of cards in players' won tricks (locations `11-14`)
 
 ## Game Logic
 
@@ -130,13 +101,6 @@ Need to expand this section
 # **Initial State of a Round**
 
 The Card deck state will be initialized as zeros.
-
-**Deal the deck:** The Adjudicator will have a **random deal cards generator** function to deal the cards to all of the players. A list called card list is initialized with indices as the value of its index is generated. i.e. index 0 is initialized with 0, index 1 is initialized with 1, and so on. An adjudicator list is initialized with null values. Random indices are popped from the card list and assigned to the corresponding index in the adjudicator list. The value assigned to the adjudicator list at the matching index are the values 1 to 4 which represents that players. 
-
-![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/DealDeck.png)
-
-1. For shuffling: Initialize a list with values 0-51 (aka all indices for adjudicator vector) -> rotate through the four players and pop a random value from the initialized list -> store the player number value in the adjudicator list at the received index value.
-2.  Player hand represented as 1-4 (1 for player 1, 2 for player 2…), Trick won represented as 11-14 (11 for player 1, 12 for player 2…), Cards played represented as 22-24
 
 
 
