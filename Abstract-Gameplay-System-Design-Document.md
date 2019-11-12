@@ -24,9 +24,8 @@ Agent is a class whose core functionality is the method:
 ## Adjudicator
 
 Adjudicator is a class which represents the rules of the game.  It tracks the current state of a game with an instance of data type State.  It has several methods that implement the game rules and logic:
-* `step_game(action: Action) : Agent, State` accepts an instance of type Action (the action chosen by the Agent whose turn it is) and returns an instance of type `Agent` (whose turn it is now) and `State` (the resulting outcome of the input Action).
-* `get_full_state() : State` returns the current actual state of the game; the 'ground truth'
-* `get_partial_state(agent : Agent) : State` returns the current partial state of the game, as seen by `agent`.
+* `step_game(action: Action) : State` accepts an instance of type Action (the action chosen by the `Agent` whose turn it is) and returns an instance of type `State` (the resulting outcome of the input `Action`).
+* `get_state() : State` returns the current actual state of the game; the 'ground truth'
 
 ## GameManager
 
@@ -35,6 +34,9 @@ GameManager is a class which tracks the course of a game and moderates interacti
 * `player_list : list<Agent>` a list of instances of the `Agent` class who are participating in the game.
 * `state_history : list<State>` a list of instances of the `State` data type, which represents the state of the game at each point throughout.
 * `action_history : list<Action>` a list of instances of the `Action` data type, which represents the action taken at each state in `state_history`.
+
 Its class methods include:
-* `play_game()` moderates all interactions between the adjudicator and the agents, and stores the entirety of the game in its histories.  This method will basically look like a `for` or `while` loop that serves game states to agents and retrieves their actions.  
-* `save_game()` encodes the state and action histories into the database format.
+* `play_game() : None` moderates all interactions between the adjudicator and the agents, and stores the entirety of the game in its histories.  This method will basically look like a `for` or `while` loop that serves game states to agents and retrieves their actions.  
+* `is_finished(state: State) : boolean` inspects the current state to determine if the game is over.
+* `agent_turn(state: State) : int, State' inspects the current state to determine which agent's turn it is, as well as which (potentially masked) state they should be shown.
+* `save_game() : None` encodes the state and action histories into the database format.  Writes to DB (maybe?). 
