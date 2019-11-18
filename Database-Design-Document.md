@@ -18,10 +18,10 @@ DBMS: PostgresSql
 
 ## Database Schema
 ### Tables
-`States`: A gm_uuid (uuid) would assigned to each GameManger to link it to its state and action histories. The state_history, action_history, and agent_list(make this uuid also?) would be stored as an integer array. State_history is a multi-dimensional array which also contains a list of the current state and a list of the current score. Primary key: `gm_uuid` : uuid
-`end_of_round`: A table that contains all of the end of round scores. Primary key: eor_number : bigserial, Foreign key: gm_uuid
+*`States`: A gm_uuid (uuid) would assigned to each GameManger to link it to its state and action histories. The state_history, action_history, and agent_list(make this uuid also?) would be stored as an integer array. State_history is a multi-dimensional array which also contains a list of the current state and a list of the current score. Primary key: *`gm_uuid` : uuid
+*`end_of_round`: A table that contains all of the end of round scores. Primary key: eor_number : bigserial, Foreign key: gm_uuid
 
 ## Functions
-`run()`: Run as a service, constantly check for connections. 
-`Insert()`: Generates uuid for each gm (GameManager) and inserts data into appropriate tables.
+*`run()`: Run as a service, constantly check for connections. 
+*`Insert()`: Generates uuid for each gm (GameManager) and inserts data into appropriate tables.
 
