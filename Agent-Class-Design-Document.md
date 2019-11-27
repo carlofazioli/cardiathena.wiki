@@ -106,3 +106,5 @@ The scope of this project supports the development of several types of agents:
 
     * **Learning Agent:**
       An agent that will use prior knowledge built using game data and updated knowledge from the games it plays to determine the best action.
+
+      [sklearn decision tree](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier.set_params)
