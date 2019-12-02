@@ -25,6 +25,8 @@ The scope of this project supports the development of several types of agents:
     * **Card Counting Agent:**
       An agent that keeps track of which cards have already been played and uses statistics to determine the best action.
 
+      [Basic Probability Lesson](https://www2.southeastern.edu/Academics/Faculty/dgurney/Math241/StatTopics/Bas%20Prob.htm)
+
       Initial state: random shuffled deck + card passing.
 
       Calculations should be done on a need-to-know basis instead of from the very start to avoid calculating information that is never used. The player that plays last will not even need to calculate the possibility of what cards everyone has (unless we want them to calculate to prepare for future tricks but this can be worked on AFTER we have a basic card-counting agent if we decide it is a good idea).
