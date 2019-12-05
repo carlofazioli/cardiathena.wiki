@@ -36,9 +36,6 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 
 # Adjudicator Class Structure 
 
-
-**Game Logic**
-
 Local Variables that the adjudicator will use for its class
 
 *   **Player Keys** - an array of the player string
