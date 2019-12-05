@@ -10,7 +10,7 @@ It can be useful to break the game state into functional components.  Several co
 * [Score](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round
 
 
-## Game Logic
+# Game Logic
 
 Player Keys - an array of the player strings
 
@@ -23,10 +23,6 @@ Trick Winner - a variable that stores the player currently set to take the trick
 Round Number - an int variable that stores the current round number. Updates when all thirteen tricks have been played
 
 Pass Type - an int variable to keep track of which pass is used for the round. Increments with each round and resets to zero when it reaches four
-
-## Score
-
-Score - a dictionary holding each players’ score.  
 
 # Actions
 
