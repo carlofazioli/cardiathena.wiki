@@ -14,13 +14,14 @@ The scope of this project supports the development of several types of agents:
 * **Base Agent:**
   A basic agent that sets up the structure for all future agents.
 
-  receive(Adjudicator list): Receive the masked list and assign them to lists such as hand, valid_cards, trick_won1, trick_won2, trick_won3, trick_won4, and currently_played.
+  get_action(partial_state : State)
 
-  play(): Use the received lists to determine an action based on the agent type.
 * **Random Agent:**
   An agent that makes a random decision based on available legal moves.
 
-  play(): Chooses a random value from the valid_cards list and return it to the adjudicator.
+  receive(): Parses through the masked deck and places all the values with 1 into a valid_cards list.
+
+  get_action(partial_state : State): Gives the deck to the receive function and then chooses a random value from the valid_cards list and returns it to the adjudicator.
 * **Stretch Goals:**
     * **Card Counting Agent:**
       An agent that keeps track of which cards have already been played and uses statistics to determine the best action.
