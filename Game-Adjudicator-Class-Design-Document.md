@@ -23,8 +23,7 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 
 Local Variables that the adjudicator will use for its class
 
-*   **Player Keys** - an array of the player string
-*   **[Agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) Type** - a dictionary holding the [agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) object for each player. Initialized in the beginning and then never changed throughout the game
+*   **[Agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) Type** - a dictionary holding the [agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) object for each player. Initialized in the beginning and then never changed throughout the game. This is received from the [Game Manager](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Manager-Design-Document).
 *   **Current Player**- a string variable that keeps track of which player is going to play their card to move to the next state
 *   **Trick Winner** - a variable that stores the player currently set to take the trick. When all players have played, the trick winner takes that trick and starts the next trick
 *   **Trick Number** - an int variable that stores the current trick number. 
