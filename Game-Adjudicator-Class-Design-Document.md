@@ -37,6 +37,12 @@ Local Variables that the adjudicator will use for its class
 
 Functions that the adjudicator will need to enforce the rules of the games. 
 
+`start_game() : None` deals cards to the four players. Determine the player with the two of clubs to make them the first player of that trick. Give the starting player a masked state that makes only the two of clubs a valid card.
+
+`get_state() : State` returns the state variable.
+
+`is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
+
 **First Trick** — Player leading the very first trick. The adjudicator will seek out the Player with the 2C. This can be done by seeing who is the player that holds the value of the first indices of the Card Deck vector. The adjudicator should update **Current Player** and have that Player play their card right away. The recognize suite should change as clubs. Update **Trick Number.**
 
 **Following Trick** — Not for the very first trick of a round. The adjudicator will seek out the Player who took the last trick. This can be done by examining the **Trick Winner** . The adjudicator should update **Current Player** and have that Player play their card right away. The recognized suite should change to the suite of the card played by the player leading this trick (**Current Player**). Update **Trick Number.**
