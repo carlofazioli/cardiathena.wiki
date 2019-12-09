@@ -1,6 +1,7 @@
 # Purpose 
 Manages the adjudicator and agents. It also converts data to be stored into database.
-Variables 
+
+# Variables 
 agent_list : list<Agent> 
 
 agent_types_list: list<String>  
