@@ -12,28 +12,31 @@ state_action_history : list<State, Action>
 agent_state_pair : list<Agent, State>
 
 # Functions
-play_game():   
-  adj = Adjudicator(maybe stuff)
 
-  List of available agents
+play_game():
 
-  Loop through four:
+&nbsp;&nbsp;&nbsp;adj = Adjudicator(maybe stuff)
 
-    Choose four agent types randomly from list of available agent types
-    Populate the agent_list with select agent type
+&nbsp;&nbsp;&nbsp;List of available agents
 
-  End Loop
+&nbsp;&nbsp;&nbsp;Loop through four:
 
-  start_game()
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose four agent types randomly from list of available agent types
 
-  While not is_finished():
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Populate the agent_list with select agent type
 
-    step_game(agent_list.get_action(adjudicator.get_state())
+&nbsp;&nbsp;&nbsp;End Loop
 
-  End While
+&nbsp;&nbsp;&nbsp;start_game()
 
-  save_game()
-   
+&nbsp;&nbsp;&nbsp;While not is_finished():
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;step_game(agent_list.get_action(adjudicator.get_state())
+
+&nbsp;&nbsp;&nbsp;End While
+
+&nbsp;&nbsp;&nbsp;save_game()
+
 save_game(): Convert state, actions, and players into a format to store into database. Not needed for prototype
 
 	¯\_(ツ)_/¯
