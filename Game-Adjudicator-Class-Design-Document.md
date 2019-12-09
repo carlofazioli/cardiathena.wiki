@@ -19,6 +19,8 @@ Pass type keeps track of how players will be passing their cards in the beginnin
 
 Points keeps track of how many points players have accumulated during a round
 
+Actions show the action from the agent to get the current state
+
 
 # Actions
 
