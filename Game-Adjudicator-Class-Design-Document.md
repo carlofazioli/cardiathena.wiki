@@ -11,13 +11,13 @@ It can be useful to break the game state into functional components.  Several co
 
 # Game Logic
 
-Card that lead the trick (maybe, it might not be useful)
+The current player’s turn should show the player that caused the state to be what it is currently
 
-The current player’s turn (useful for being able to tell who acted when the state changes)
+Trick number counts how many tricks have been played in a round - zero means players pass card
 
-Trick number (useful for determining when a round is over)
+Pass type keeps track of how players will be passing their cards in the beginning of the round
 
-Points (useful for keeping track of how many points each player has gained in the current trick)
+Points keeps track of how many points players have accumulated during a round
 
 
 # Actions
