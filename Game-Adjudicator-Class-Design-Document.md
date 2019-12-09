@@ -9,6 +9,17 @@ It can be useful to break the game state into functional components.  Several co
 * [Game Logic](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): whose turn is it, what card led the trick, etc
 * [Score](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round
 
+# Game Logic
+
+Card that lead the trick (maybe, it might not be useful)
+
+The current player’s turn (useful for being able to tell who acted when the state changes)
+
+Trick number (useful for determining when a round is over)
+
+Points (useful for keeping track of how many points each player has gained in the current trick)
+
+
 # Actions
 
 Using the masked deck state vector output by the game adjudicator, an [Agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) is tasked with choosing a card from their hand to play.  This card is indicated easily by the card's index (`0-51`) in the deck state vector.  
