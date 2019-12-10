@@ -5,23 +5,23 @@ The Game Adjudicator is basically an input-output function which takes a current
 # State
 The hearts game state indicates the location of each card through card_deck, useful information contained in game logic, and the current score at a single instance of the game.
 
-[`card_deck : Card Deck`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): A data structure of the state of every card in the deck.
+* [`card_deck : Card Deck`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): A data structure of the state of every card in the deck.
 
-[`Game Logic`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): contains useful information such as the current player's turn, trick number, pass type, and points.
+* [`Game Logic`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): contains useful information such as the current player's turn, trick number, pass type, and points.
 
-[`score : int`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round or trick?
+* [`score : int`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round or trick?
 
 # Game Logic
 
-`current_player : int` identifies the player that caused the current state.
+* `current_player : int` identifies the player that caused the current state.
 
-`trick_number : int` counts how many tricks have been played in a round - zero means players pass card
+* `trick_number : int` counts how many tricks have been played in a round - zero means players pass card
 
-`trick_winner : int` a variable that stores the player currently set to take the trick. When all players have played, the trick winner takes that trick and starts the next trick
+* `trick_winner : int` a variable that stores the player currently set to take the trick. When all players have played, the trick winner takes that trick and starts the next trick
 
-`pass_type : int` keeps track of how players will be passing their cards in the beginning of the round
+* `pass_type : int` keeps track of how players will be passing their cards in the beginning of the round
 
-`points : int` keeps track of how many points players have accumulated during a round
+* `points : int` keeps track of how many points players have accumulated during a round
 
 
 # Actions
@@ -36,23 +36,23 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 
 Local Variables that the adjudicator will use for its class.
 
-`agent_types_list<String>` is a list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its agent_list:list<Agent>.
+* `agent_types_list<String>` is a list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its agent_list:list<Agent>.
 
-`lead_suit:???` tracks of what is the leading suit to enforce the rules of playing cards.
+* `lead_suit:???` tracks of what is the leading suit to enforce the rules of playing cards.
 
 # **Adjudicator Function**
 
 Functions that the adjudicator will need to enforce the rules of the games. 
 
-`start_game() : None` deals cards to the four players. Determine the player with the two of clubs to make them the first player of that trick. Give the starting player a masked state that makes only the two of clubs a valid card.
+* `start_game() : None` deals cards to the four players. Determine the player with the two of clubs to make them the first player of that trick. Give the starting player a masked state that makes only the two of clubs a valid card.
 
-`step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. This function stores the current state before updating it based on the received action.
+* `step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. This function stores the current state before updating it based on the received action.
 
-`get_state() : State` returns the state variable.
+* `get_state() : State` returns the state variable.
 
-`is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
+* `is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
 
-`agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. 
+* `agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. 
 
 ![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Masking_tech.jpg)
 
