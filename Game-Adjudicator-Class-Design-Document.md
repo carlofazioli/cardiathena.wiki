@@ -5,8 +5,8 @@ The Game Adjudicator is basically an input-output function which takes a current
 # State
 
 It can be useful to break the game state into functional components.  Several components jump out:
-* [Card Deck](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): which cards are where
-* [Game Logic](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): whose turn is it, what card led the trick, etc
+* [Card Deck: Card Deck](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): A data structure of the state of every card in the deck.
+* [Game Logic](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): contains useful information such as the current player's turn, trick number, pass type, and points.
 * [Score](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round
 
 # Game Logic
@@ -33,16 +33,8 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 # Adjudicator Class Structure 
 
 Local Variables that the adjudicator will use for its class
-
-*   **[Agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) Type** - a dictionary holding the [agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) object for each player. Initialized in the beginning and then never changed throughout the game. This is received from the [Game Manager](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Manager-Design-Document).
-*   **Current Player**- a string variable that keeps track of which player is going to play their card to move to the next state
-*   **Trick Winner** - a variable that stores the player currently set to take the trick. When all players have played, the trick winner takes that trick and starts the next trick
-*   **Trick Number** - an int variable that stores the current trick number. 
-*   **Pass Type**- an int variable to keep track of which pass is used for the round. Increments with each round and resets to zero when it reaches four
-*   **Recognize suite(Naming can be changed)** — This can be a data type that keeps track of which card is in the lead. Receive card should use this and the player's hand to enforce the rules for playing cards. 
-*   **Score-** Dictionary or List that keep tracks of player scores. 
-*   Make a separate SQL class for data storage? Or. put it in adjudicator.
---
+`agent_types_list`<String> - A list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its `agent_list:list<Agent>`.
+`lead_suit:???` - Keeps track of what is the leading suit to enforce the rules of playing cards.
 
 # **Adjudicator Function**
 
@@ -53,6 +45,9 @@ Functions that the adjudicator will need to enforce the rules of the games.
 `get_state() : State` returns the state variable.
 
 `is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
+
+
+***
 
 **First Trick** — Player leading the very first trick. The adjudicator will seek out the Player with the 2C. This can be done by seeing who is the player that holds the value of the first indices of the Card Deck vector. The adjudicator should update **Current Player** and have that Player play their card right away. The recognize suite should change as clubs. Update **Trick Number.**
 
