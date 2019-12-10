@@ -24,7 +24,7 @@ play_game():
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Loop through four:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose four agent types randomly from [adj.agent_types_list](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-adjudicator-variables)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose four agent types randomly from [adj.agent_types](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-adjudicator-variables)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Populate the agent_list with select agent type
 
@@ -34,7 +34,7 @@ play_game():
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;While not is_finished():
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;step_game(agent_list.get_action(adjudicator.get_state())
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;step_game(agent_list.[get_action](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document#types)([adjudicator.get_state()](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-adjudicator-function))
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;End While
 
