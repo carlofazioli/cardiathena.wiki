@@ -5,7 +5,7 @@ The Game Adjudicator is basically an input-output function which takes a current
 # State
 
 It can be useful to break the game state into functional components.  Several components jump out:
-* [Card Deck: Card Deck](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): A data structure of the state of every card in the deck.
+* [Card Deck](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): A data structure of the state of every card in the deck.
 * [Game Logic](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): contains useful information such as the current player's turn, trick number, pass type, and points.
 * [Score](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round
 
