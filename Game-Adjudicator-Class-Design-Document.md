@@ -11,9 +11,11 @@ It can be useful to break the game state into functional components.  Several co
 
 # Game Logic
 
-The current player’s turn should show the player that caused the state to be what it is currently
+current_player identifies the player that caused the current state.
 
 Trick number counts how many tricks have been played in a round - zero means players pass card
+
+Trick Winner a variable that stores the player currently set to take the trick. When all players have played, the trick winner takes that trick and starts the next trick
 
 Pass type keeps track of how players will be passing their cards in the beginning of the round
 
@@ -34,9 +36,9 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 
 Local Variables that the adjudicator will use for its class.
 
-`agent_types_list<String>` - A list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its `agent_list:list<Agent>`.
+`agent_types_list<String>` is a list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its `agent_list:list<Agent>`.
 
-`lead_suit:???` - Keeps track of what is the leading suit to enforce the rules of playing cards.
+`lead_suit:???` tracks of what is the leading suit to enforce the rules of playing cards.
 
 # **Adjudicator Function**
 
@@ -44,10 +46,13 @@ Functions that the adjudicator will need to enforce the rules of the games.
 
 `start_game() : None` deals cards to the four players. Determine the player with the two of clubs to make them the first player of that trick. Give the starting player a masked state that makes only the two of clubs a valid card.
 
+`step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. This function stores the current state before updating it based on the received action.
+
 `get_state() : State` returns the state variable.
 
 `is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
 
+`agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. (insert masking technique).
 
 ***
 
