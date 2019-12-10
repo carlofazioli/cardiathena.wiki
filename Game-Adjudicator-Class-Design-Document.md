@@ -3,23 +3,25 @@
 The Game Adjudicator is basically an input-output function which takes a current [state](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#state), together with player [actions](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#actions), and produces a subsequent state.
 
 # State
+The hearts game state indicates the location of each card through card_deck, useful information contained in game logic, and the current score at a single instance of the game.
 
-It can be useful to break the game state into functional components.  Several components jump out:
-* [Card Deck](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): A data structure of the state of every card in the deck.
-* [Game Logic](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): contains useful information such as the current player's turn, trick number, pass type, and points.
-* [Score](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round
+[`card_deck : Card Deck`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#card-deck): A data structure of the state of every card in the deck.
+
+[`Game Logic`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#game-logic): contains useful information such as the current player's turn, trick number, pass type, and points.
+
+[`score : int`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#score): updated at the end of a round or trick?
 
 # Game Logic
 
-current_player identifies the player that caused the current state.
+`current_player : int` identifies the player that caused the current state.
 
-Trick number counts how many tricks have been played in a round - zero means players pass card
+`trick_number : int` counts how many tricks have been played in a round - zero means players pass card
 
-Trick Winner a variable that stores the player currently set to take the trick. When all players have played, the trick winner takes that trick and starts the next trick
+`trick_winner : int` a variable that stores the player currently set to take the trick. When all players have played, the trick winner takes that trick and starts the next trick
 
-Pass type keeps track of how players will be passing their cards in the beginning of the round
+`pass_type : int` keeps track of how players will be passing their cards in the beginning of the round
 
-Points keeps track of how many points players have accumulated during a round
+`points : int` keeps track of how many points players have accumulated during a round
 
 
 # Actions
@@ -27,12 +29,10 @@ Points keeps track of how many points players have accumulated during a round
 Using the masked deck state vector output by the game adjudicator, an [Agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) is tasked with choosing a card from their hand to play.  This card is indicated easily by the card's index (`0-51`) in the deck state vector.  
 
 
-![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Masking_tech.jpg)
-
 During pass rounds, the cards to be passed are indicated by a list of 3 indices.  So, the cards passed are not data members on the game adjudicator class.  
 
 
-# Adjudicator Class Structure 
+# Adjudicator Variables
 
 Local Variables that the adjudicator will use for its class.
 
@@ -52,7 +52,9 @@ Functions that the adjudicator will need to enforce the rules of the games.
 
 `is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
 
-`agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. (insert masking technique).
+`agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. 
+
+![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Masking_tech.jpg)
 
 ***
 
