@@ -24,7 +24,7 @@ play_game():
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Loop through four:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose four agent types randomly from [adj.agent_types_list](#hearts-adjudicator-variables)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose four agent types randomly from [adj.agent_types_list](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-adjudicator-variables)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Populate the agent_list with select agent type
 
