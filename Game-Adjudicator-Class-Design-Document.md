@@ -32,8 +32,10 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 
 # Adjudicator Class Structure 
 
-Local Variables that the adjudicator will use for its class
+Local Variables that the adjudicator will use for its class.
+
 `agent_types_list`<String> - A list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its `agent_list:list<Agent>`.
+
 `lead_suit:???` - Keeps track of what is the leading suit to enforce the rules of playing cards.
 
 # **Adjudicator Function**
