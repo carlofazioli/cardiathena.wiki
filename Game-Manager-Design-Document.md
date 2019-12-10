@@ -1,7 +1,9 @@
 # Purpose 
 Manages the adjudicator and agents. It also converts data to be stored into database.
 
-# Hearts Game Manager Variables 
+# Game Manager
+
+## Game Manager Variables 
 * `agent_list : list<Agent> ` is a list of agent objects who are playing.
 
 * `adjudicator : Adjudicator` is a hearts adjudicator operating on a single game.
@@ -10,12 +12,12 @@ Manages the adjudicator and agents. It also converts data to be stored into data
 
 * `agent_state_pair : list<Agent, State>` a list of agents with associated state?
 
-# Hearts Game Manager Functions
+## Game Manager Functions
 
 * `play_game()` Plays the game by calling functions in the adjudicator and agent. Stores received states and actions into a database.
 * `save_game()` Convert state, actions, and players into a format to store into database. Not needed for prototype.
 
-# Hearts Game Manager pseudocode/algorithm
+## Game Manager pseudocode/algorithm
 
 play_game():
 
