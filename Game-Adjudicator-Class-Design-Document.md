@@ -36,7 +36,7 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 
 Local Variables that the adjudicator will use for its class.
 
-* `agent_types : list<String>` is a list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its agent_list:list<Agent>.
+* `agent_types : list<String>` is a list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its [agent_list](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Manager-Design-Document#hearts-game-manager-variables).
 
 * `lead_suit:???` tracks of what is the leading suit to enforce the rules of playing cards.
 
