@@ -4,8 +4,6 @@ Manages the adjudicator and agents. It also converts data to be stored into data
 # Variables 
 agent_list : list<Agent> 
 
-agent_types_list: list<String>  
-
 adjudicator : Adjudicator
 
 state_action_history : list<State, Action>
