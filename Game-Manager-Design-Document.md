@@ -18,6 +18,7 @@ Manages the adjudicator and agents. It also converts data to be stored into data
 # Hearts Game Manager pseudocode/algorithm
 
 play_game():
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;adj = Adjudicator()
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List of available agents
@@ -40,6 +41,5 @@ play_game():
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;save_game()
 
-save_game(): 
 
 	¯\_(ツ)_/¯
