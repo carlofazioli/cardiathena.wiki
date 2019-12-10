@@ -2,7 +2,10 @@
 
 The Game Adjudicator is basically an input-output function which takes a current [state](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#state), together with player [actions](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#actions), and produces a subsequent state.
 
-# Hearts State
+# Data Types
+
+## Hearts State
+
 The hearts game state indicates the location of each card through card_deck, useful information contained in game logic, and the current score at a single instance of the game.
 
 * [`card_deck : Card Deck`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): A data structure of the state of every card in the deck.
@@ -11,7 +14,7 @@ The hearts game state indicates the location of each card through card_deck, use
 
 * [`score : int`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): updated at the end of a round or trick?
 
-# Hearts Game Logic
+## Hearts Game Logic
 
 * `current_player : int` identifies the player that caused the current state.
 
@@ -24,15 +27,16 @@ The hearts game state indicates the location of each card through card_deck, use
 * `points : int` keeps track of how many points players have accumulated during a round.
 
 
-# Hearts Actions
+## Hearts Actions
 
 Using the masked deck state vector output by the game adjudicator, an [Agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) is tasked with choosing a card from their hand to play.  This card is indicated easily by the card's index (`0-51`) in the deck state vector.  
 
 
 During pass rounds, the cards to be passed are indicated by a list of 3 indices.  So, the cards passed are not data members on the game adjudicator class.  
 
+# Hearts Adjudicator Class
 
-# Hearts Adjudicator Variables
+## Hearts Adjudicator Variables
 
 Local Variables that the adjudicator will use for its class.
 
@@ -40,7 +44,7 @@ Local Variables that the adjudicator will use for its class.
 
 * `lead_suit:???` tracks of what is the leading suit to enforce the rules of playing cards.
 
-# **Hearts Adjudicator Function**
+## Hearts Adjudicator Functions
 
 Functions that the adjudicator will need to enforce the rules of the games. 
 
@@ -56,7 +60,11 @@ Functions that the adjudicator will need to enforce the rules of the games.
 
 ![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Masking_tech.jpg)
 
+
+
 ***
+
+
 
 **First Trick** — Player leading the very first trick. The adjudicator will seek out the Player with the 2C. This can be done by seeing who is the player that holds the value of the first indices of the Card Deck vector. The adjudicator should update **Current Player** and have that Player play their card right away. The recognize suite should change as clubs. Update **Trick Number.**
 
