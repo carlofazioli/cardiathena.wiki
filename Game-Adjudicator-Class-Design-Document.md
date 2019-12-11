@@ -40,7 +40,7 @@ During pass rounds, the cards to be passed are indicated by a list of 3 indices.
 
 Local Variables that the adjudicator will use for its class.
 
-* `agent_types : list<String>` is a list of agent types i.e. random agent, card counter agent, etc. The game manager can then pull from this list to populate its [agent_list](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Manager-Design-Document#hearts-game-manager-variables).
+* `agent_types : list<String>` is a list of agent types i.e. random agent, card counter agent, etc. The adjudicator will make a list of the agents from this list and give it to the game manager to populate its [agent_list](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Manager-Design-Document#hearts-game-manager-variables).
 
 * `lead_suit:???` tracks of what is the leading suit to enforce the rules of playing cards.
 
@@ -48,7 +48,7 @@ Local Variables that the adjudicator will use for its class.
 
 Functions that the adjudicator will need to enforce the rules of the games. 
 
-* `start_game() : None` starts by creating the list of agents by randomly choosing from available agent classes. It then deals cards to the four players.
+* `start_game() : list<Agent>` starts by creating the list of agents by randomly choosing from available agent classes. It then deals cards to the four players. It should return the list of agents so the Game Manager can use them to step the game.
 
 * `step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. This function stores the current state and received action before updating the state based on the received action. If the players are choosing cards to pass, the state should not update until all four players have made their choice at which point those four actions will be used to update state. The state/pair should still be stored, even when the state is not updating.
 
@@ -56,7 +56,7 @@ Functions that the adjudicator will need to enforce the rules of the games.
 
 * `is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
 
-* `agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. If all four players have passed their cards, the player that owns the two of clubs is found (done by using the number found in index 0 of the deck list) and they received a masked state that only allows them to play the two of clubs.
+* `agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. If all four players have passed their cards, the player that owns the two of clubs is found (done by using the number found in index 0 of the deck list) and they received a masked state that only allows them to play the two of clubs. Returns the number of the player that should play and the masked state they should receive.
 
 ![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Masking_tech.jpg)
 
