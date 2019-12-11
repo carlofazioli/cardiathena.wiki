@@ -12,7 +12,7 @@ The hearts game state indicates the location of each card through card_deck, use
 
 * [`Game Logic`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): contains useful information such as the current player's turn, trick number, pass type, and points.
 
-* [`score : int`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): updated at the end of a round or trick?
+* [`score : int`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): updated at the end of a round.
 
 ## Hearts Game Logic
 
@@ -24,7 +24,7 @@ The hearts game state indicates the location of each card through card_deck, use
 
 * `pass_type : int` keeps track of how players will be passing their cards in the beginning of the round.
 
-* `points : int` keeps track of how many points players have accumulated during a round.
+* `points : list<int>` keeps track of how many points each player has accumulated during a round.
 
 
 ## Hearts Actions
@@ -48,15 +48,15 @@ Local Variables that the adjudicator will use for its class.
 
 Functions that the adjudicator will need to enforce the rules of the games. 
 
-* `start_game() : None` deals cards to the four players. Determine the player with the two of clubs to make them the first player of that trick. Give the starting player a masked state that makes only the two of clubs a valid card.
+* `start_game() : None` starts by creating the list of agents by randomly choosing from available agent classes. It then deals cards to the four players.
 
-* `step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. This function stores the current state before updating it based on the received action.
+* `step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. This function stores the current state and received action before updating the state based on the received action. If the players are choosing cards to pass, the state should not update until all four players have made their choice at which point those four actions will be used to update state. The state/pair should still be stored, even when the state is not updating.
 
 * `get_state() : State` returns the state variable.
 
 * `is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
 
-* `agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. 
+* `agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. If all four players have passed their cards, the player that owns the two of clubs is found (done by using the number found in index 0 of the deck list) and they received a masked state that only allows them to play the two of clubs.
 
 ![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Masking_tech.jpg)
 
