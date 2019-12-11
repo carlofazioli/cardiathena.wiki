@@ -23,21 +23,15 @@ play_game():
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;adj = Adjudicator()
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;List of available agents
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Loop through four:
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose four agent types randomly from [adj.agent_types](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-adjudicator-variables)
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Populate the agent_list with select agent type
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;End Loop
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start_game()
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;agent_list = start_game()
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;While not is_finished():
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;step_game(agent_list.[get_action](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document#types)([adjudicator.get_state()](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-adjudicator-function))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;get_state()
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;step_game(agent_list[agent_turn(int)].[get_action](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document#types)([agent_turn(state)](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-adjudicator-function))
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pair state and action and add to state_action_history
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;End While
 
