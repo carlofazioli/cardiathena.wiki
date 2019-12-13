@@ -16,7 +16,7 @@ The hearts game state indicates the location of each card through card_deck, use
 
 ## Hearts Game Logic
 
-* `current_player : int` identifies the player that caused the current state.
+* `current_player : int` identifies the player that used the current state to create an action.
 
 * `trick_number : int` counts how many tricks have been played in a round - zero means players pass card.
 
@@ -44,13 +44,15 @@ Local Variables that the adjudicator will use for its class.
 
 * `lead_suit:???` tracks of what is the leading suit to enforce the rules of playing cards.
 
+* `pass_actions : list<Action>` keeps track of all the players' decisions for passing their cards. Will be used to update the state once all four players have decided on which cards to pass.
+
 ## Hearts Adjudicator Functions
 
 Functions that the adjudicator will need to enforce the rules of the games. 
 
 * `start_game() : list<Agent>` starts by creating the list of agents by randomly choosing from available agent classes. It then deals cards to the four players. It should return the list of agents so the Game Manager can use them to step the game.
 
-* `step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. This function stores the current state and received action before updating the state based on the received action. If the players are choosing cards to pass, the state should not update until all four players have made their choice at which point those four actions will be used to update state. The state/pair should still be stored, even when the state is not updating.
+* `step_game(action: Action): state` - receives an action from the agent who decided on their action for their turn. If the players are choosing cards to pass, the state should not update until all four players have made their choice at which point those four actions will be used to update state. All players will have chosen their card to pass when the fourth agent has chosen their cards to pass and then step_game will update the state based on all the decisions by passing the cards based on the pass type. If a player plays a card and is not the last player in that trick, the state will update so that the played card is currently in play. When the last player of the trick plays their card, the state should update all the cards currently in play to go to the trick winner and the trick winner should be set to play next. When all thirteen tricks are played, the score should be updated, the deck reshuffled, and the pass_type should be set up to be the next pass type.
 
 * `get_state() : State` returns the state variable.
 
