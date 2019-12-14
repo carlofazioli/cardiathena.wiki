@@ -15,7 +15,7 @@ Manages the adjudicator and agents. It also converts data to be stored into data
 ## Game Manager Functions
 
 * `play_game()` Plays the game by calling functions in the adjudicator and agent. Stores received states and actions into a database.
-* `save_game()` Convert state, actions, and players into a format to store into database. Not needed for prototype.
+* `save_game()` Convert state, actions, and players into a format to store into database. Store in an excel sheet for prototype.
 
 ## Game Manager pseudocode/algorithm
 
@@ -37,5 +37,15 @@ play_game():
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;save_game()
 
+
+save_game(): (temporary to complete milestone)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create new excel sheet
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Loop through state_action_history
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Store components into excel sheet
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Save excel sheet
 
 	¯\_(ツ)_/¯
