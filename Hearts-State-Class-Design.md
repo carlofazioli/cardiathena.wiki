@@ -1,12 +1,4 @@
 ### Hearts State 
-**State** The state of each card is stored in a 52 element vector, called values. Along with values, a list for storing scoring information is also part of the state.
-
-Critical Functions we need. Functions that you would need for a data structure.
-Data Class
-list – Contains the 52 Card Vector 
-Lookup Table – A dictionary that provides fast translation between the table index and sting values of the card 
-
-**-State ()**  -- Empty class declaration  create a NumPy Array with the shape of (52,1) and zeros out all the value
 
 **-HeartsState State (List states)** – Constructor that will be able to take previous data and load it into the Numpy array. This a method made in mind with eventually training or benchmarking performance.  Just a thought. 
 
