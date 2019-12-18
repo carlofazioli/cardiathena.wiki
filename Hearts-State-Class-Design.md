@@ -38,10 +38,6 @@ Note that it is possible to reduce the number of game logic state variables by l
 * Legal cards can be inferred from the (masked) deck state: by looking at the first trick card played, an [agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) can determine the leading suit
 * The trick is encoded into the deck state
 * The trick number is implied by the number of cards in players' won tricks (locations `11-14`)
-**Deal the deck:** The Adjudicator will have a **random deal cards generator** function to deal the cards to all of the players. A list called card list is initialized with indices as the value of its index is generated. i.e. index 0 is initialized with 0, index 1 is initialized with 1, and so on. An adjudicator list is initialized with null values. Random indices are popped from the card list and assigned to the corresponding index in the adjudicator list. The value assigned to the adjudicator list at the matching index are the values 1 to 4 which represents that players. 
 
-![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/DealDeck.png)
-
-1. For shuffling: Initialize a list with values 0-51 (aka all indices for adjudicator vector) -> rotate through the four players and pop a random value from the initialized list -> store the player number value in the adjudicator list at the received index value.
-2.  Player hand represented as 1-4 (1 for player 1, 2 for player 2…), Trick won represented as 11-14 (11 for player 1, 12 for player 2…), Cards played represented as 22-24
+Player hand represented as 1-4 (1 for player 1, 2 for player 2…), Trick won represented as 11-14 (11 for player 1, 12 for player 2…), Cards played represented as 22-24
 
