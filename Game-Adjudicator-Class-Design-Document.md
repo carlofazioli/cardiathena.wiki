@@ -8,11 +8,11 @@ The Game Adjudicator is basically an input-output function which takes a current
 
 The hearts game state indicates the location of each card through card_deck, useful information contained in game logic, and the current score at a single instance of the game.
 
-* [`card_deck : Card Deck`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): A data structure of the state of every card in the deck.
+* [`values : list<int>`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): A data structure of the state of every card in the deck.
 
 * [`Game Logic`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): contains useful information such as the current player's turn, trick number, pass type, and points.
 
-* [`score : int`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): updated at the end of a round.
+* [`score : list<int>`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): updated at the end of a round.
 
 ## Hearts Game Logic
 
