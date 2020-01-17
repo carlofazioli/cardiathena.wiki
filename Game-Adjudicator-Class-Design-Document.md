@@ -14,6 +14,15 @@ The hearts game state indicates the location of each card through card_deck, use
 
 * [`Game Logic`](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#hearts-state): contains useful information such as the current player's turn, trick number, pass type, and points.
 
+## Getters
+
+Functions that return information about the game calculated using the state.
+
+* `current_player() : int` returns which player is currently choosing a card to play. It should be able to calculate who leads when no players have played yet and it should be able to calculate who plays next when at least one player has played already.
+
+* `trick_winner() : int` returns which player is currently winning the trick. This only looks at players that have played a card in the trick to determine who has played the current highest card following suit. It needs to be able to find the leading suit to determine who has the highest card.
+
+* `trick_number() : int` returns the current trick number by looking at all the cards that have already been played, dividing them by four, and then adding one. This number should range from one to thirteen.
 
 ## Hearts Game Logic
 
