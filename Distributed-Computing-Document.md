@@ -90,7 +90,7 @@ Now cd into builddir:
 `make`
 <br/><br/>
 `sudo make install`
-
+ttps://www.hpc.iastate.edu/guides/containers/mysql-server
 ## MySQL server within singularity
 Pull the the singularity image from singularity hub:
 <br></br>
@@ -147,13 +147,13 @@ module load  python/3.6.7
 It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
 Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically loaded.
 
-In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, create a .singularity
+In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, or create the directory .singularity.
 
 ### Create a symlink to home directory
 
 Next we need to create a symlink from .singularity to the scratch directory. This is done so that singularity can write some cache data to the scratch directory.
 <br></br>
-`Ln -s /home/yourusername/.singularity /scratch/yourusername/singularity`
+`ln -s /home/yourusername/.singularity /scratch/yourusername/singularity`
 
 ### Check that your symlink has been created correctly
 `ls -la /scratch/yourusername/ | grep “\->”`
