@@ -67,7 +67,7 @@ Extract the tarball:
 <br/><br/>
 `tar xvf singularity-3.3.0.tar.gz`
 
-Go into the extract directory:
+Go into the extract directory:https://www.hpc.iastate.edu/guides/containers/mysql-server
 <br/><br/>
 `cd singularity`
 
@@ -158,3 +158,7 @@ Next we need to create a symlink from .singularity to the scratch directory. Thi
 ### Check that your symlink has been created correctly
 `ls -la /scratch/yourusername/ | grep “\->”`
 
+References:
+https://github.com/sylabs/singularity/releases/tag/v3.3.0
+https://golang.org/doc/
+https://www.hpc.iastate.edu/guides/containers/mysql-server
