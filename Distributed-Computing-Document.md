@@ -17,7 +17,144 @@ Two options here: Home directory(on the head node) can store up to 50GB with no 
 
 ## Containers and Orchestrators
 Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
-There isn't acontainer orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
+There isn't a container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
 
+## Installing Singularity on a Local Machine
+### Install Go
+Singularity 3.3.0 requires go lang version 1.11 or above:
+<br/><br/>
+`wget https://dl.google.com/go/go1.13.6.linux-amd64.tar.gz`
 
+Extract the tarball:
+<br/><br/>
+`sudo tar -C /usr/local -xzf go1.13.6.linux-amd64.tar.gz`
+
+Add /usr/local/go/bin to the environment variable PATH.
+<br/><br/>
+`export PATH=$PATH:/usr/local/go/bin`
+
+### Testing GO is install properly
+Make a workspace directory for go and set the GOPATH environment variable:
+<br/><br/>
+`mkdir go`
+<br/><br/>
+`go env -w GOPATH=$HOME/go`
+
+Create a hello world program named hello.go:
+<br/><br/>
+`package main`
+
+`import "fmt"`
+
+`func main() {`
+<br/><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`fmt.Printf("hello, world\n")`
+<br/><br/>
+`}`
+
+Next go to the Go workspace directory and build your hello world program:
+<br/><br/>
+`go build hello`
+
+Run it by ./go
+
+### Install Singularity
+Download Singularity 3.3.0:
+<br/><br/>
+`wget https://github.com/singularityware/singularity/releases/download/v3.3.0/singularity-3.3.0.tar.gz`
+
+Extract the tarball:
+<br/><br/>
+`tar xvf singularity-3.3.0.tar.gz`
+
+Go into the extract directory:
+<br/><br/>
+`cd singularity`
+
+Configure the singularity install with:
+<br/><br/>
+`./mlocal`
+
+libssl and libuuid is required for this to work:
+<br/><br/>
+`sudo apt install libssl-dev uuid-dev`
+
+Now rerun the config file:
+<br/><br/>
+`./mlocal`
+
+Now cd into builddir:
+<br/><br/>
+`cd builddir`
+<br/><br/>
+`make`
+<br/><br/>
+`sudo make install`
+
+## MySQL server within singularity
+Pull the the singularity image from singularity hub:
+<br></br>
+`singularity pull shub://ISU-HPC/mysql`
+<br></br>
+Download the config files, and edit the relevant fields in .mysqlrootpw to change the root password from the default:
+<br></br>
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${HOME}/.my.cnf`
+<br></br>
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
+
+Create the necessary directories needed by MySQL:
+<br></br>
+`mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
+
+In a terminal start a singularity instance of the mysql container:
+<br></br>
+`singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
+
+Next run the instance:
+<br></br>
+`singularity run instance://mysql_container`
+
+With the container running, create a remote user. A random password will be generated to allow log-ins remotely.
+<br></br>
+`singularity exec instance://mysql_container create_remote_admin_user.sh`
+
+### Stop singularity instance:
+`singularity instance stop mysql_container`
+<br></br>
+`singularity instance list`
+
+When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
+
+Now connections can be made to the singularity mysql container.
+
+### MySQL connector for python
+mysql-connector-python is required to interact with the database.
+
+Some required packages may need to be installed:
+<br></br>
+`sudo apt-get install python3-pip python3-distutils python3-setuptools`
+
+### Install mysql-connector-python
+`sudo pip3 install mysql-connector-python`
+
+## MySQL server on ARGO
+These modules need to be loaded at login
+<br></br>
+module load singularity/3.3.0
+<br></br>
+module load  python/3.6.7
+
+It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
+Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically loaded.
+
+In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, create a .singularity
+
+### Create a symlink to home directory
+
+Next we need to create a symlink from .singularity to the scratch directory. This is done so that singularity can write some cache data to the scratch directory.
+<br></br>
+`Ln -s /home/yourusername/.singularity /scratch/yourusername/singularity`
+
+### Check that your symlink has been created correctly
+`ls -la /scratch/yourusername/ | grep “\->”`
 
