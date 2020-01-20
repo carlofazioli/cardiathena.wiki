@@ -67,7 +67,7 @@ Extract the tarball:
 <br/><br/>
 `tar xvf singularity-3.3.0.tar.gz`
 
-Go into the extract directory:https://www.hpc.iastate.edu/guides/containers/mysql-server
+Go into the extract directory:
 <br/><br/>
 `cd singularity`
 
