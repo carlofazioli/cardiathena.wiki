@@ -160,5 +160,7 @@ Next we need to create a symlink from .singularity to the scratch directory. Thi
 
 References:
 https://github.com/sylabs/singularity/releases/tag/v3.3.0
+<br></br>
 https://golang.org/doc/
+<br></br>
 https://www.hpc.iastate.edu/guides/containers/mysql-server
