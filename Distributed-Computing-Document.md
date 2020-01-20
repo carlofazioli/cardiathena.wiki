@@ -1,3 +1,5 @@
+[Install singularity on a local machine](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#installing-singularity-on-a-local-machine) 
+
 # GMU ARGO
 The Argo cluster consists of 84 nodes with over 1600 CPU cores and 44 GPUs. Preinstalled software is managed by a system called environment modules. 
 
