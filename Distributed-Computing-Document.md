@@ -35,13 +35,13 @@ Add /usr/local/go/bin to the environment variable PATH.
 
 ### Testing GO is install properly
 Make a workspace directory for go and set the GOPATH environment variable:
-<br/><br/>
+<br></br>
 `mkdir go`
 <br/><br/>
 `go env -w GOPATH=$HOME/go`
 
 Create a hello world program named hello.go:
-<br/><br/>
+<br></br>
 `package main`
 
 `import "fmt"`
@@ -53,7 +53,7 @@ Create a hello world program named hello.go:
 `}`
 
 Next go to the Go workspace directory and build your hello world program:
-<br/><br/>
+<br></br>
 `go build hello`
 
 Run it by ./go
@@ -86,11 +86,11 @@ Now rerun the config file:
 Now cd into builddir:
 <br/><br/>
 `cd builddir`
-<br/><br/>
+<br></br>
 `make`
-<br/><br/>
+<br></br>
 `sudo make install`
-ttps://www.hpc.iastate.edu/guides/containers/mysql-server
+
 ## MySQL server within singularity
 Pull the the singularity image from singularity hub:
 <br></br>
