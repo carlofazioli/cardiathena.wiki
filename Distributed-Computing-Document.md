@@ -107,13 +107,16 @@ With the container running, create a remote user. A random password will be gene
 <br></br>
 `singularity exec instance://mysql_container create_remote_admin_user.sh`
 
+Now connections can be made to the singularity MySQL container.
 
 ### Stop singularity instance:
 `singularity instance stop mysql_container`
 <br></br>
+To check running Singularity instances:
+<br></br>
 `singularity instance list`
 
-When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
+*When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
 
 ### MySQL connector for python
 mysql-connector-python is required to interact with the database.
