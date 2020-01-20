@@ -64,23 +64,15 @@ Download Singularity 3.3.0:
 `wget https://github.com/singularityware/singularity/releases/download/v3.3.0/singularity-3.3.0.tar.gz`
 
 Extract the tarball:
-<br/><br/>
 `tar xvf singularity-3.3.0.tar.gz`
 
 Go into the extract directory:
-<br/><br/>
 `cd singularity`
 
-Configure the singularity install with:
-<br/><br/>
-`./mlocal`
-
-libssl and libuuid is required for this to work:
-<br/><br/>
+These packages libssl and libuuid are required for this to work:
 `sudo apt install libssl-dev uuid-dev`
 
-Now rerun the config file:
-<br/><br/>
+Configure the singularity install with:
 `./mlocal`
 
 Now cd into builddir:
@@ -93,7 +85,6 @@ Now cd into builddir:
 
 ## MySQL server within singularity
 Pull the the singularity image from singularity hub:
-<br></br>
 `singularity pull shub://ISU-HPC/mysql`
 <br></br>
 Download the config files, and edit the relevant fields in .mysqlrootpw to change the root password from the default:
@@ -103,7 +94,6 @@ Download the config files, and edit the relevant fields in .mysqlrootpw to chang
 `curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
 
 Create the necessary directories needed by MySQL:
-<br></br>
 `mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
 
 In a terminal start a singularity instance of the mysql container:
@@ -111,12 +101,12 @@ In a terminal start a singularity instance of the mysql container:
 `singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
 
 Next run the instance:
-<br></br>
 `singularity run instance://mysql_container`
 
 With the container running, create a remote user. A random password will be generated to allow log-ins remotely.
 <br></br>
 `singularity exec instance://mysql_container create_remote_admin_user.sh`
+
 
 ### Stop singularity instance:
 `singularity instance stop mysql_container`
@@ -124,8 +114,6 @@ With the container running, create a remote user. A random password will be gene
 `singularity instance list`
 
 When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
-
-Now connections can be made to the singularity mysql container.
 
 ### MySQL connector for python
 mysql-connector-python is required to interact with the database.
