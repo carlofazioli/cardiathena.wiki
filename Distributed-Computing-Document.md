@@ -5,8 +5,6 @@
 [Install singularity on a local machine](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#installing-singularity-on-a-local-machine)
 
 
-
-
 # GMU ARGO
 The Argo cluster consists of 84 nodes with over 1600 CPU cores and 44 GPUs. Preinstalled software is managed by a system called environment modules. 
 
@@ -48,6 +46,52 @@ Next we need to create a symlink from .singularity to the scratch directory. Thi
 
 ### Check that your symlink has been created correctly
 `ls -la /scratch/yourusername/ | grep “\->”`
+
+## MySQL server within singularity
+Pull the the singularity image from singularity hub:
+`singularity pull shub://ISU-HPC/mysql`
+<br></br>
+Download the config files, and edit the relevant fields in .mysqlrootpw to change the root password from the default:
+<br></br>
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${HOME}/.my.cnf`
+<br></br>
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
+
+Create the necessary directories needed by MySQL:
+`mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
+
+In a terminal start a singularity instance of the mysql container:
+<br></br>
+`singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
+
+Next run the instance:
+`singularity run instance://mysql_container`
+
+With the container running, create a remote user. A random password will be generated to allow log-ins remotely.
+<br></br>
+`singularity exec instance://mysql_container create_remote_admin_user.sh`
+
+Now connections can be made to the singularity MySQL container.
+
+### Stop singularity instance:
+`singularity instance stop mysql_container`
+<br></br>
+To check running Singularity instances:
+<br></br>
+`singularity instance list`
+
+*When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
+
+### MySQL connector for python
+mysql-connector-python is required to interact with the database.
+
+Some required packages may need to be installed:
+<br></br>
+`sudo apt-get install python3-pip python3-distutils python3-setuptools`
+
+### Install mysql-connector-python
+`sudo pip3 install mysql-connector-python`
+
 
 ## Installing Singularity on a Local Machine 
 (Not required if done only on Argo)
@@ -114,50 +158,6 @@ Now cd into builddir:
 <br></br>
 `sudo make install`
 
-## MySQL server within singularity
-Pull the the singularity image from singularity hub:
-`singularity pull shub://ISU-HPC/mysql`
-<br></br>
-Download the config files, and edit the relevant fields in .mysqlrootpw to change the root password from the default:
-<br></br>
-`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${HOME}/.my.cnf`
-<br></br>
-`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
-
-Create the necessary directories needed by MySQL:
-`mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
-
-In a terminal start a singularity instance of the mysql container:
-<br></br>
-`singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
-
-Next run the instance:
-`singularity run instance://mysql_container`
-
-With the container running, create a remote user. A random password will be generated to allow log-ins remotely.
-<br></br>
-`singularity exec instance://mysql_container create_remote_admin_user.sh`
-
-Now connections can be made to the singularity MySQL container.
-
-### Stop singularity instance:
-`singularity instance stop mysql_container`
-<br></br>
-To check running Singularity instances:
-<br></br>
-`singularity instance list`
-
-*When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
-
-### MySQL connector for python
-mysql-connector-python is required to interact with the database.
-
-Some required packages may need to be installed:
-<br></br>
-`sudo apt-get install python3-pip python3-distutils python3-setuptools`
-
-### Install mysql-connector-python
-`sudo pip3 install mysql-connector-python`
 
 
 References:
