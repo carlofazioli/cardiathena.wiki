@@ -1,6 +1,10 @@
-[Install singularity on a local machine](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#installing-singularity-on-a-local-machine) 
-[MySQL server in singularity container](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-within-singularity)
 [MySQL server on ARGO](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-on-argo)
+<br></br> 
+[MySQL server in singularity container](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-within-singularity)
+<br></br> 
+[Install singularity on a local machine](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#installing-singularity-on-a-local-machine)
+
+
 
 
 # GMU ARGO
@@ -23,6 +27,27 @@ Two options here: Home directory(on the head node) can store up to 50GB with no 
 ## Containers and Orchestrators
 Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
 There isn't a container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
+
+## MySQL server on ARGO
+These modules need to be loaded at login
+<br></br>
+module load singularity/3.3.0
+<br></br>
+module load  python/3.6.7
+
+It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
+Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically loaded.
+
+In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, or create the directory .singularity.
+
+### Create a symlink to home directory
+
+Next we need to create a symlink from .singularity to the scratch directory. This is done so that singularity can write some cache data to the scratch directory.
+<br></br>
+`ln -s /home/yourusername/.singularity /scratch/yourusername/singularity`
+
+### Check that your symlink has been created correctly
+`ls -la /scratch/yourusername/ | grep “\->”`
 
 ## Installing Singularity on a Local Machine 
 (Not required if done only on Argo)
@@ -134,26 +159,6 @@ Some required packages may need to be installed:
 ### Install mysql-connector-python
 `sudo pip3 install mysql-connector-python`
 
-## MySQL server on ARGO
-These modules need to be loaded at login
-<br></br>
-module load singularity/3.3.0
-<br></br>
-module load  python/3.6.7
-
-It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
-Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically loaded.
-
-In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, or create the directory .singularity.
-
-### Create a symlink to home directory
-
-Next we need to create a symlink from .singularity to the scratch directory. This is done so that singularity can write some cache data to the scratch directory.
-<br></br>
-`ln -s /home/yourusername/.singularity /scratch/yourusername/singularity`
-
-### Check that your symlink has been created correctly
-`ls -la /scratch/yourusername/ | grep “\->”`
 
 References:
 <br></br>
