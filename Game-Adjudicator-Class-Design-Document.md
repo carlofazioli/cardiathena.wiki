@@ -24,6 +24,8 @@ Functions that return information about the game calculated using the state.
 
 * `trick_number() : int` returns the current trick number by looking at all the cards that have already been played, dividing them by four, and then adding one. This number should range from one to thirteen.
 
+* `trick_leader() : int` returns and calculates the trick leader from the encoded values from the state. 
+
 ## Hearts Game Logic
 
 * `current_player : int` identifies the player that used the current state to create an action.
