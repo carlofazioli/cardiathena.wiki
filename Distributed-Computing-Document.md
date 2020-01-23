@@ -36,7 +36,6 @@ There isn't a container orchestrator available on Argo. Attempts were made to in
 Singularity 3.3.0 requires go lang version 1.11 or above:
 <br/><br/>
 `wget https://dl.google.com/go/go1.13.6.linux-amd64.tar.gz`
-nstall-mysql-conenctor-python
 Extract the tarball:
 <br/><br/>
 `sudo tar -C /usr/local -xzf go1.13.6.linux-amd64.tar.gz`
