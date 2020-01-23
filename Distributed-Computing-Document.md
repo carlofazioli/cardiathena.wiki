@@ -29,7 +29,11 @@ Two options here: Home directory(on the head node) can store up to 50GB with no 
 Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
 There isn't a container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
 
-## Installing Singularity on a local linux machine
+## Installing Singularity on a local Windows machine
+Currently not recommended as Singularity is only available up to version 2.4 via Vagrant.
+Argo currently does not support Singularity version 2.4.
+
+## Installing Singularity on a local Linux machine
 (Optional but can be helpful for testing, skip this section if done only on Argo)
 
 ### Install Go
