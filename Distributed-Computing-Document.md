@@ -114,7 +114,7 @@ Next we need to create a symlink from .singularity to the scratch directory. Thi
 `cd $SCRATCH`
 <br></br>
 `mkdir singularity`
-<br></br>
+<br></br>https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document
 `ln -s /scratch/yourusername/singularity /home/yourusername/.singularity `
 
 ### Check that your symlink has been created correctly
@@ -174,7 +174,7 @@ Some required packages may need to be installed (only for local machines):
 <br></br>
 `sudo apt-get install python3-pip python3-distutils python3-setuptools`
 
-### Install mysql-connector-python
+### Install mysql connector python
 On linux:
 `sudo pip3 install mysql-connector-python`
 On Argo:
