@@ -167,7 +167,7 @@ Now connections can be made to the singularity MySQL container.
 To check running Singularity instances:
 <br></br>
 `singularity instance list`
-
+directly interact
 *When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
 or you can download a clean up script which will also clean up Argo logs
 <br></br>
@@ -183,9 +183,13 @@ Some required packages may need to be installed (only for local machines):
 `sudo apt-get install python3-pip python3-distutils python3-setuptools`
 
 ### Install mysql-connector-python
+<br></br>
 On linux:
+<br></br>
 `sudo pip3 install mysql-connector-python`
+<br></br>
 On Argo:
+<br></br>
 'pip3 install mysql-connector-python`
 
 Download the python program:
