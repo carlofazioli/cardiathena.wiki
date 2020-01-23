@@ -123,11 +123,11 @@ Next we need to create a symlink from the scratch directory to the home director
 <br></br>
 `mkdir singularity`
 <br></br>
-`ln -s /scratch/yourusername/singularity /home/yourusername/.singularity `
+`ln -s /scratch/$USER/singularity /home/$USER/.singularity `
 
 Check that your symlink has been created correctly
 <br></br>
-`ls -la /home/username/.singularity | grep “\->”`
+`ls -la /home/$USER/.singularity | grep “\->”`
 
 Continue on to the next section.
 
@@ -144,9 +144,9 @@ Download the config files, and edit the relevant password fields in .mysqlrootpw
 <br></br>
 On Argo symlinks need to be created:
 <br></br>
-`ln -s /scratch/username/.my.cnf /home/username/.my.cnf`
+`ln -s /scratch/$USER/.my.cnf /home/$USER/.my.cnf`
 <br></br>
-`ln -s /scratch/username/.mysqlrootpw /home/username/.mysqlrootpw`
+`ln -s /scratch/$USER/.mysqlrootpw /home/$USER/.mysqlrootpw`
 
 Create the necessary directories (from within the scratch directory if on ARGO or the same directory the container .sif or .simg container image is in) needed by MySQL:
 <br></br>
