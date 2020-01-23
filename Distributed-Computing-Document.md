@@ -47,7 +47,7 @@ Extract the tarball:
 <br/><br/>
 `sudo tar -C /usr/local -xzf go1.13.6.linux-amd64.tar.gz`
 
-Add /usr/local/go/bin to the environment variable PATH.
+Add /usr/local/go/bin to the environment variable PATH:
 <br/><br/>
 `export PATH=$PATH:/usr/local/go/bin`
 
@@ -125,7 +125,8 @@ Next we need to create a symlink from the scratch directory to the home director
 <br></br>
 `ln -s /scratch/yourusername/singularity /home/yourusername/.singularity `
 
-### Check that your symlink has been created correctly
+Check that your symlink has been created correctly
+<br></br>
 `ls -la /home/username/.singularity | grep “\->”`
 
 Continue on to the next section.
