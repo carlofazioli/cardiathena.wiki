@@ -55,7 +55,7 @@ Add /usr/local/go/bin to the environment variable PATH:
 Make a workspace directory for go and set the GOPATH environment variable:
 <br></br>
 `mkdir go`
-<br/><br/>python database program added port number
+<br/><br/>
 `go env -w GOPATH=$HOME/go`
 
 Create a hello world program named hello.go:
