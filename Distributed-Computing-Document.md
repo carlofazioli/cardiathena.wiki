@@ -190,7 +190,7 @@ On linux:
 <br></br>
 On Argo:
 <br></br>
-'pip3 install mysql-connector-python`
+`pip3 install mysql-connector-python`
 
 Download the python program:
 <br></br>
