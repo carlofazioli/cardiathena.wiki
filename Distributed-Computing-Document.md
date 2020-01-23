@@ -26,7 +26,7 @@ Two options here: Home directory(on the head node) can store up to 50GB with no 
 Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
 There isn't a container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
 
-## Installing Singularity on linux 
+## Installing Singularity on local linux machine
 (Optional but can be helpful for testing, skip this section if done only on Argo)
 
 ### Install Go
@@ -42,7 +42,7 @@ Add /usr/local/go/bin to the environment variable PATH.
 <br/><br/>
 `export PATH=$PATH:/usr/local/go/bin`
 
-### Testing GO is install properly
+### Testing GO is installed properly
 Make a workspace directory for go and set the GOPATH environment variable:
 <br></br>
 `mkdir go`
@@ -61,11 +61,11 @@ Create a hello world program named hello.go:
 <br/><br/>
 `}`
 
-Next go to the Go workspace directory and build your hello world program:
+Next go to the Go workspace directory and build the hello world program:
 <br></br>
 `go build hello`
 
-Run it by ./go
+Run it with ./go
 
 ### Install Singularity
 Download Singularity 3.3.0:
@@ -103,9 +103,7 @@ module load singularity/3.3.0
 module load  python/3.6.7
 
 It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
-Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically loaded.
-
-In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, or create the directory .singularity.
+Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically be loaded.
 
 ### Create a symlink to home directory
 
@@ -118,7 +116,7 @@ Next we need to create a symlink from .singularity to the scratch directory. Thi
 `ln -s /scratch/yourusername/singularity /home/yourusername/.singularity `
 
 ### Check that your symlink has been created correctly
-`ls -la /scratch/yourusername/ | grep “\->”`
+`ls -la /home/username/.singularity | grep “\->”`
 
 Continue on to the next section.
 
@@ -133,7 +131,7 @@ Download the config files, and edit the relevant password fields in .mysqlrootpw
 <br></br>
 `curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
 
-Create the necessary directories (from within the scratch directory if on ARGO) needed by MySQL:
+Create the necessary directories (from within the scratch directory if on ARGO or the same directory the container .sif or .simg container image is in) needed by MySQL:
 <br></br>
 `mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
 
@@ -144,13 +142,13 @@ In a terminal start a singularity instance of the mysql container:
 <br></br>
 `singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
 
-Next run the instance, this command runs the start script to start mysqld in the container:
-<br></br>
-`singularity run instance://mysql_container`
-
 With the container running, create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
 <br></br>
 `singularity exec instance://mysql_container create_remote_admin_user.sh`
+
+Next run the instance, this command runs the start script to start mysqld in the container:
+<br></br>
+`singularity run instance://mysql_container`
 
 Now connections can be made to the singularity MySQL container.
 
