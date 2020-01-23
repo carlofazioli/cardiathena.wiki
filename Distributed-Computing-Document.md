@@ -112,12 +112,12 @@ module load singularity/3.3.0
 <br></br>
 module load  python/3.6.7
 
-It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
-Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically be loaded.
+It might be helpful to modify .bashrc (located in the home directory) so that you don’t have to load the modules every time you log on.
+Add those two lines at the end of the .bashrc file, the modules will automatically be loaded on next the login.
 
-### Create a symlink to home directory
+### Create a symlink to the home directory
 
-Next we need to create a symlink from .singularity to the scratch directory. This is done so that singularity can write some cache data to the scratch directory.
+Next we need to create a symlink from the scratch directory to the home directory. This is done so that singularity can write some cache data to the scratch directory.
 <br></br>
 `cd $SCRATCH`
 <br></br>
@@ -154,7 +154,7 @@ Create the necessary directories (from within the scratch directory if on ARGO o
 If on Argo run salloc, which will reserve a node to interact with:
 `salloc`
 
-In a terminal start a singularity instance of the mysql container:
+Start the singularity instance of the mysql container:
 <br></br>
 `singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
 
@@ -166,17 +166,19 @@ Next run the instance, this command runs the start script to start mysqld in the
 <br></br>
 `singularity run instance://mysql_container`
 
-Now connections can be made to the singularity MySQL container.
+Now connections can be made to the MySQL container.
 
 ### Stop singularity instance:
+To stop the singularity instance:
+<br></br>
 `singularity instance stop mysql_container`
 <br></br>
 To check running Singularity instances:
 <br></br>
 `singularity instance list`
-directly interact
+
 *When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
-or you can download a clean up script which will also clean up Argo logs
+or a clean up script is available which will also clean up Argo logs
 <br></br>
 `wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/clean_argo_logs.sh`
 
