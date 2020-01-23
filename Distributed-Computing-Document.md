@@ -61,7 +61,7 @@ Create a hello world program named hello.go:
 <br/><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`fmt.Printf("hello, world\n")`
 <br/><br/>
-`}`
+`}`nstall-mysql-conenctor-python
 
 Next go to the Go workspace directory and build the hello world program:
 <br></br>
@@ -81,6 +81,7 @@ Go into the extract directory:
 `cd singularity`
 
 These packages libssl and libuuid are required for this to work:
+<br></br>
 `sudo apt install libssl-dev uuid-dev`
 
 Configure the singularity install with:
@@ -129,15 +130,20 @@ Pull the the singularity image from singularity hub:
 <br></br>
 Download the config files, and edit the relevant password fields in .mysqlrootpw and .my.cnf to change the root password from the default:
 <br></br>
-`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${HOME}/.my.cnf`
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${PWD}/.my.cnf`
 <br></br>
-`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${PWD}/.mysqlrootpw`
+On Argo symlinks need to be created:
+<br></br>
+`ln -s /scratch/username/.my.cnf /home/username/.my.cnf`
+<br></br>
+`ln -s /scratch/username/.mysqlrootpw` /home/username/.mysqlrootpw`
 
 Create the necessary directories (from within the scratch directory if on ARGO or the same directory the container .sif or .simg container image is in) needed by MySQL:
 <br></br>
 `mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
 
-If on Argo run salloc, which will reserve a node to directly interact with:
+If on Argo run salloc, which will reserve a node to interact with:
 `salloc`
 
 In a terminal start a singularity instance of the mysql container:
