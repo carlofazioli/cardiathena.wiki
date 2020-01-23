@@ -65,7 +65,7 @@ Create a hello world program named hello.go:
 <br/><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`fmt.Printf("hello, world\n")`
 <br/><br/>
-`}`nstall-mysql-conenctor-python
+`}`
 
 Next go to the Go workspace directory and build the hello world program:
 <br></br>
@@ -142,7 +142,7 @@ On Argo symlinks need to be created:
 <br></br>
 `ln -s /scratch/username/.my.cnf /home/username/.my.cnf`
 <br></br>
-`ln -s /scratch/username/.mysqlrootpw` /home/username/.mysqlrootpw`
+`ln -s /scratch/username/.mysqlrootpw /home/username/.mysqlrootpw`
 
 Create the necessary directories (from within the scratch directory if on ARGO or the same directory the container .sif or .simg container image is in) needed by MySQL:
 <br></br>
