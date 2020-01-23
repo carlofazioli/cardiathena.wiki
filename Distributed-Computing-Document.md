@@ -133,6 +133,7 @@ Download the config files, and edit the relevant password fields in .mysqlrootpw
 `curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${PWD}/.my.cnf`
 <br></br>
 `curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${PWD}/.mysqlrootpw`
+<br></br>
 On Argo symlinks need to be created:
 <br></br>
 `ln -s /scratch/username/.my.cnf /home/username/.my.cnf`
@@ -169,6 +170,7 @@ To check running Singularity instances:
 
 *When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
 or you can download a clean up script which will also clean up Argo logs
+<br></br>
 `wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/clean_argo_logs.sh`
 
 Continue on to the next section to connect python programs to the MySQL server.
@@ -187,7 +189,9 @@ On Argo:
 'pip3 install mysql-connector-python`
 
 Download the python program:
+<br></br>
 On Argo or linux:
+<br></br>
 `wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/database/mysql_database.py`
 
 Run the program:
