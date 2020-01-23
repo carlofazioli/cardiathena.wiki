@@ -55,7 +55,7 @@ Add /usr/local/go/bin to the environment variable PATH.
 Make a workspace directory for go and set the GOPATH environment variable:
 <br></br>
 `mkdir go`
-<br/><br/>
+<br/><br/>python database program added port number
 `go env -w GOPATH=$HOME/go`
 
 Create a hello world program named hello.go:
@@ -158,7 +158,7 @@ Start the singularity instance of the mysql container:
 <br></br>
 `singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
 
-With the container running, create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
+Create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
 <br></br>
 `singularity exec instance://mysql_container create_remote_admin_user.sh`
 
@@ -192,7 +192,7 @@ Some required packages may need to be installed (only for local machines):
 `sudo apt-get install python3-pip python3-distutils python3-setuptools`
 
 ### Install mysql-connector-python
-<br></br>
+
 On linux:
 <br></br>
 `sudo pip3 install mysql-connector-python`
