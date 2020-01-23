@@ -40,6 +40,7 @@ Argo currently does not support Singularity version 2.4.
 Singularity 3.3.0 requires go lang version 1.11 or above:
 <br/><br/>
 `wget https://dl.google.com/go/go1.13.6.linux-amd64.tar.gz`
+<br></br>
 Extract the tarball:
 <br/><br/>
 `sudo tar -C /usr/local -xzf go1.13.6.linux-amd64.tar.gz`
