@@ -4,7 +4,7 @@
 <br></br> 
 [MySQL server in singularity container](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-within-singularity)
 <br></br> 
-[MySQL connector for python](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#install-mysql-conenctor-python)
+[MySQL connector for python](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-connector-for-python)
 
 
 # GMU ARGO
@@ -35,7 +35,7 @@ There isn't a container orchestrator available on Argo. Attempts were made to in
 Singularity 3.3.0 requires go lang version 1.11 or above:
 <br/><br/>
 `wget https://dl.google.com/go/go1.13.6.linux-amd64.tar.gz`
-
+nstall-mysql-conenctor-python
 Extract the tarball:
 <br/><br/>
 `sudo tar -C /usr/local -xzf go1.13.6.linux-amd64.tar.gz`
@@ -167,14 +167,14 @@ or you can download a clean up script which will also clean up Argo logs
 
 Continue on to the next section to connect python programs to the MySQL server.
 
-### MySQL connector for python
+## MySQL connector for python
 mysql-connector-python is required to interact with the database.
 
 Some required packages may need to be installed (only for local machines):
 <br></br>
 `sudo apt-get install python3-pip python3-distutils python3-setuptools`
 
-### Install mysql connector python
+### Install mysql-connector-python
 On linux:
 `sudo pip3 install mysql-connector-python`
 On Argo:
