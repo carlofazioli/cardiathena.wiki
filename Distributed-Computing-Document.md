@@ -1,5 +1,5 @@
 ## Page Links
-[Install singularity on a local machine](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#installing-singularity-on-a-local-linux-machine)
+[Install singularity on a local linux machine](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#installing-singularity-on-a-local-linux-machine)
 <br></br>
 [MySQL server on ARGO](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-on-argo)
 <br></br> 
@@ -29,7 +29,7 @@ Two options here: Home directory(on the head node) can store up to 50GB with no 
 Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
 There isn't a container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
 
-## Installing Singularity on local linux machine
+## Installing Singularity on a local linux machine
 (Optional but can be helpful for testing, skip this section if done only on Argo)
 
 ### Install Go
