@@ -115,7 +115,7 @@ Next we need to create a symlink from .singularity to the scratch directory. Thi
 `cd $SCRATCH`
 <br></br>
 `mkdir singularity`
-<br></br>https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document
+<br></br>
 `ln -s /scratch/yourusername/singularity /home/yourusername/.singularity `
 
 ### Check that your symlink has been created correctly
