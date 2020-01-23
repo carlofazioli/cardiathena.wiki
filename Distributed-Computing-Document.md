@@ -26,75 +26,9 @@ Two options here: Home directory(on the head node) can store up to 50GB with no 
 Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
 There isn't a container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
 
-## MySQL server on ARGO
-These modules need to be loaded at login
-<br></br>
-module load singularity/3.3.0
-<br></br>
-module load  python/3.6.7
+## Installing Singularity on linux 
+(Optional but can be helpful for testing, skip this section if done only on Argo)
 
-It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
-Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically loaded.
-
-In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, or create the directory .singularity.
-
-### Create a symlink to home directory
-
-Next we need to create a symlink from .singularity to the scratch directory. This is done so that singularity can write some cache data to the scratch directory.
-<br></br>
-`ln -s /home/yourusername/.singularity /scratch/yourusername/singularity`
-
-### Check that your symlink has been created correctly
-`ls -la /scratch/yourusername/ | grep “\->”`
-
-## MySQL server within singularity
-Pull the the singularity image from singularity hub:
-`singularity pull shub://ISU-HPC/mysql`
-<br></br>
-Download the config files, and edit the relevant fields in .mysqlrootpw to change the root password from the default:
-<br></br>
-`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${HOME}/.my.cnf`
-<br></br>
-`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
-
-Create the necessary directories needed by MySQL:
-`mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
-
-In a terminal start a singularity instance of the mysql container:
-<br></br>
-`singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
-
-Next run the instance:
-`singularity run instance://mysql_container`
-
-With the container running, create a remote user. A random password will be generated to allow log-ins remotely.
-<br></br>
-`singularity exec instance://mysql_container create_remote_admin_user.sh`
-
-Now connections can be made to the singularity MySQL container.
-
-### Stop singularity instance:
-`singularity instance stop mysql_container`
-<br></br>
-To check running Singularity instances:
-<br></br>
-`singularity instance list`
-
-*When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
-
-### MySQL connector for python
-mysql-connector-python is required to interact with the database.
-
-Some required packages may need to be installed:
-<br></br>
-`sudo apt-get install python3-pip python3-distutils python3-setuptools`
-
-### Install mysql-connector-python
-`sudo pip3 install mysql-connector-python`
-
-
-## Installing Singularity on a Local Machine 
-(Not required if done only on Argo)
 ### Install Go
 Singularity 3.3.0 requires go lang version 1.11 or above:
 <br/><br/>
@@ -158,6 +92,104 @@ Now cd into builddir:
 <br></br>
 `sudo make install`
 
+Skip to section:
+[MySQL server in singularity container](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-within-singularity)
+
+## MySQL server on ARGO
+These modules need to be loaded at login
+<br></br>
+module load singularity/3.3.0
+<br></br>
+module load  python/3.6.7
+
+It might be helpful to modify .bashrc so that you don’t have to load the modules every time you log on.
+Add those two lines at the end of the .bashrc file, next time you log onto Argo, the modules will automatically loaded.
+
+In the home directory, run ls -a and look to see if a .singularity directory has been created. If not relog onto argo, or create the directory .singularity.
+
+### Create a symlink to home directory
+
+Next we need to create a symlink from .singularity to the scratch directory. This is done so that singularity can write some cache data to the scratch directory.
+<br></br>
+`cd $SCRATCH`
+<br></br>
+`mkdir singularity`
+<br></br>
+`ln -s /scratch/yourusername/singularity /home/yourusername/.singularity `
+
+### Check that your symlink has been created correctly
+`ls -la /scratch/yourusername/ | grep “\->”`
+
+Continue on to the next section.
+
+## MySQL server within singularity
+Pull the the singularity image from singularity hub:
+<br></br>
+`singularity pull shub://ISU-HPC/mysql`
+<br></br>
+Download the config files, and edit the relevant password fields in .mysqlrootpw and .my.cnf to change the root password from the default:
+<br></br>
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/my.cnf > ${HOME}/.my.cnf`
+<br></br>
+`curl https://raw.githubusercontent.com/ISU-HPC/mysql/master/mysqlrootpw > ${HOME}/.mysqlrootpw`
+
+Create the necessary directories (from within the scratch directory if on ARGO) needed by MySQL:
+<br></br>
+`mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
+
+If on Argo run salloc, which will reserve a node to directly interact with:
+`salloc`
+
+In a terminal start a singularity instance of the mysql container:
+<br></br>
+`singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
+
+Next run the instance, this command runs the start script to start mysqld in the container:
+<br></br>
+`singularity run instance://mysql_container`
+
+With the container running, create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
+<br></br>
+`singularity exec instance://mysql_container create_remote_admin_user.sh`
+
+Now connections can be made to the singularity MySQL container.
+
+### Stop singularity instance:
+`singularity instance stop mysql_container`
+<br></br>
+To check running Singularity instances:
+<br></br>
+`singularity instance list`
+
+*When you stop the instance or an error occurs its best to check if the lock on the socket has been released. Delete ./mysql/run/mysqld/mysqld.sock.lock
+or you can download a clean up script which will also clean up Argo logs
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/clean_argo_logs.sh`
+
+Continue on to the next section to connect python programs to the MySQL server.
+
+### MySQL connector for python
+mysql-connector-python is required to interact with the database.
+
+Some required packages may need to be installed (only for local machines):
+<br></br>
+`sudo apt-get install python3-pip python3-distutils python3-setuptools`
+
+### Install mysql-connector-python
+On linux:
+`sudo pip3 install mysql-connector-python`
+On Argo:
+'pip3 install mysql-connector-python`
+
+Download the python program:
+On Argo or linux:
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/database/mysql_database.py`
+
+Run the program:
+On Argo open up a second terminal and log in. 
+<br></br>
+`salloc`
+<br></br>
+`python3 mysql_database.py`
 
 
 References:
