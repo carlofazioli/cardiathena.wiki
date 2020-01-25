@@ -92,7 +92,7 @@ These packages libssl and libuuid are required for this to work:
 `sudo apt install libssl-dev uuid-dev`
 
 Configure the singularity install with:
-`./mlocal`
+`./mconfig`
 
 Now cd into builddir:
 <br/><br/>
