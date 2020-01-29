@@ -1,6 +1,6 @@
-# Hearts State
+The state is comprised of the following components.
 
-## Card Deck
+# Card Deck
 
 We can record the state of all cards in the game using the following encoding.  
 
@@ -22,10 +22,10 @@ We can record the state of all cards in the game using the following encoding.
     * Hidden information - encoded by `0`
 Thus, to extend the example above, when the state vector `[ 13, 2, 1, 24, ...]` is shown to Player 1, the data regarding the `3C` (which is in Player 2's hand) will be 'masked out' to `0`: `[ 13, 0, 1, 24, ...]`
 
-## Scores
+# Scores
 
-The state also includes the scores of the four players.  This is just a list of `int`s.  It is updated at the end of every round.
+The state also includes the scores of the four players.  This is just a list of four `int`s.  It is updated at the end of every round.
 
-## Previous Trick Winner
+# Previous Trick Winner
 
-The state also includes an indicator of the player who won the previous trick.  That information is otherwise not inferrable from the card deck encoding or the scores. 
+The state also includes an indicator of the player who won the previous trick.  That information is otherwise not inferrable from the card deck encoding or the scores.  This information is just a player index `int`.
