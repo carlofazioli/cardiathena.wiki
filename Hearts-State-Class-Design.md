@@ -1,15 +1,6 @@
-### Hearts State 
+# Hearts State
 
-**-HeartsState State (List states)** – Constructor that will be able to take previous data and load it into the Numpy array. This a method made in mind with eventually training or benchmarking performance.  Just a thought. 
-
-**- Set_encoding (int encoding, String Card)**  -- Changes one of the states in the vector. This function uses two arguments. The first argument is the encoding of the desired state changed.  The second argument is the String representation of the card to be changed. I’m planning to define a dictionary that will map out the String representation into the vector index. 
-
-**-Hide_encoding (int Player)**–Marks all the other player's state as zero. This is can be done in O(n) time. Search the Row and mark all the rows not belonging to that player as zero and return the numpy array.
- 
-**-Get State** -- Return the card vector. We can actually implement this as __rep__ in a python class. 
-
-
-## State
+## Card Deck
 
 We can record the state of all cards in the game using the following encoding.  
 
@@ -31,13 +22,10 @@ We can record the state of all cards in the game using the following encoding.
     * Hidden information - encoded by `0`
 Thus, to extend the example above, when the state vector `[ 13, 2, 1, 24, ...]` is shown to Player 1, the data regarding the `3C` (which is in Player 2's hand) will be 'masked out' to `0`: `[ 13, 0, 1, 24, ...]`
 
----
+## Scores
 
-Note that it is possible to reduce the number of game logic state variables by leveraging structure in the deck state vector.  
-* Player hands are encoded into the deck state
-* Legal cards can be inferred from the (masked) deck state: by looking at the first trick card played, an [agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Agent-Class-Design-Document) can determine the leading suit
-* The trick is encoded into the deck state
-* The trick number is implied by the number of cards in players' won tricks (locations `11-14`)
+The state also includes the scores of the four players.  This is just a list of `int`s.  It is updated at the end of every round.
 
-Player hand represented as 1-4 (1 for player 1, 2 for player 2…), Trick won represented as 11-14 (11 for player 1, 12 for player 2…), Cards played represented as 22-24
+## Previous Trick Winner
 
+The state also includes an indicator of the player who won the previous trick.  That information is otherwise not inferrable from the card deck encoding or the scores. 
