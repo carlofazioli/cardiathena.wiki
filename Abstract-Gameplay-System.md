@@ -50,3 +50,7 @@ GameManager is a class which tracks the course of a game and moderates interacti
 Its class methods include:
 * `play_game() : None` moderates all interactions between the adjudicator and the agents, and stores the entirety of the game in its histories.  This method will basically look like a `for` or `while` loop that serves game states to agents and retrieves their actions.  
 * `save_game() : None` encodes the state and action histories into the database format.  Writes to DB (maybe?). 
+
+# Derived Classes
+
+For a particular game, the base classes are derived to implement the details of the game.  However, only the state, action, agent, and adjudicator need to be derived.  The Game Manager should be sufficiently general to mediate any game.  
