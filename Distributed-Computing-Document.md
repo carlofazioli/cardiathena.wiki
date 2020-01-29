@@ -159,13 +159,13 @@ Start the singularity instance of the mysql container:
 <br></br>
 `singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
 
-Create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
-<br></br>
-`singularity exec instance://mysql_container create_remote_admin_user.sh`
-
 Next run the instance, this command runs the start script to start mysqld in the container:
 <br></br>
 `singularity run instance://mysql_container`
+
+Create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
+<br></br>
+`singularity exec instance://mysql_container create_remote_admin_user.sh`
 
 Now connections can be made to the MySQL container.
 
