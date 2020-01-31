@@ -6,6 +6,8 @@
 [MySQL server in singularity container](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-within-singularity)
 <br></br> 
 [MySQL connector for python](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-connector-for-python)
+<br></br>
+[Running the games on Argo](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#running-the-games-on-argo)
 
 
 # GMU ARGO
@@ -115,6 +117,20 @@ module load  python/3.6.7
 It might be helpful to modify .bashrc (located in the home directory) so that you don’t have to load the modules every time you log on.
 Add those two lines at the end of the .bashrc file, the modules will automatically be loaded on next the login.
 
+Create error and output logs directory:
+<br></br>
+`mkdir -p /scratch/$USER/logs_argo/out/`
+<br></br>
+`mkdir -p /scratch/$USER/logs_argo/err/`
+
+These files are not required, but maybe helpful:
+<br></br>
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/stop_start.sh`
+<br></br>
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/clean_argo_logs.sh`
+<br></br>
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/clean_singularity_instances.sh`
+
 ### Create a symlink to the home directory
 
 Next we need to create a symlink from the scratch directory to the home directory. This is done so that singularity can write some cache data to the scratch directory.
@@ -152,16 +168,21 @@ Create the necessary directories (from within the scratch directory if on ARGO o
 <br></br>
 `mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
 
-If on Argo run salloc, which will reserve a node to interact with:
-`salloc`
+If on Argo run salloc, which will reserve a node:
+`salloc --cpus-per-task=16`
+
+*Take note of the NODE number ie NODE007
 
 Start the singularity instance of the mysql container:
 <br></br>
 `singularity instance start -e -c --bind ${PWD}/mysql/var/lib/mysql/:/var/lib/mysql --bind ${PWD}/mysql/run/mysqld:/run/mysqld mysql_latest.sif mysql_container`
 
-Next run the instance, this command runs the start script to start mysqld in the container:
+Next run the instance, this command runs the the MySQL server program, mysqld in the container:
 <br></br>
 `singularity run instance://mysql_container`
+
+Press enter to input the next co
+Start and run MySQL container script:
 
 Create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
 <br></br>
@@ -202,18 +223,29 @@ On Argo:
 <br></br>
 `pip3 install mysql-connector-python`
 
-Download the python program:
-<br></br>
-On Argo or linux:
-<br></br>
-`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/database/mysql_database.py`
+## Running the games on Argo
+Log onto Argo on another terminal.
 
-Run the program:
-On Argo open up a second terminal and log in. 
+Clone the github repository:
 <br></br>
-`salloc`
+`git clone https://github.com/c-to-the-fazzy/cardiathena.git`
+
+Checkout mysql-on-argo branch:
 <br></br>
-`python3 mysql_database.py`
+`git fetch`
+<br></br>
+`git checkout mysql-on-argo`
+
+Download the slurm script:
+<br></br>
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/slurm_script.slurm`
+
+Modify the connection string config in /scratch/$USER/cardiathena/database/mysql_example.py:
+Edit the password field and set the host to the name of the node. ie 'host': 'NODE007',
+
+Run:
+<br></br>
+`sbatch slurm_script.slurm`
 
 
 References:
