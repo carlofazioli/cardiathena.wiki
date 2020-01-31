@@ -169,6 +169,7 @@ Create the necessary directories (from within the scratch directory if on ARGO o
 `mkdir -p ${PWD}/mysql/var/lib/mysql ${PWD}/mysql/run/mysqld`
 
 If on Argo run salloc, which will reserve a node:
+<br></br>
 `salloc --cpus-per-task=16`
 
 *Take note of the NODE number ie NODE007
@@ -181,7 +182,8 @@ Next run the instance, this command runs the the MySQL server program, mysqld in
 <br></br>
 `singularity run instance://mysql_container`
 
-Press enter to input the next co
+Press enter to input the next command.
+
 Start and run MySQL container script:
 
 Create a remote user. A random password will be generated to allow log-ins remotely. Record this password.
