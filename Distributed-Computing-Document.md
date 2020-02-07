@@ -52,7 +52,7 @@ Extract the tarball:
 Add /usr/local/go/bin to the environment variable PATH:
 <br/><br/>
 `export PATH=$PATH:/usr/local/go/bin`
-
+ls -la /home/$USER/.singularity | grep “\->”
 ### Testing GO is installed properly
 Make a workspace directory for go and set the GOPATH environment variable:
 <br></br>
@@ -242,9 +242,9 @@ Checkout mysql-on-argo branch:
 
 Download the slurm script:
 <br></br>
-`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/slurm_script.slurm`
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/argo_scripts/slurm_script.slurm`
 
-Modify the connection string config in /scratch/$USER/cardiathena/database/mysql_example.py:
+Modify the connection string config in /scratch/$USER/cardiathena/database/Connection.py:
 Edit the password field and set the host to the name of the node. ie 'host': 'NODE007',
 
 Run:
