@@ -248,7 +248,7 @@ Download the slurm script:
 <br></br>
 `wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/argo_scripts/slurm_script.slurm`
 
-Edit the slurm script as necessary.
+Edit the slurm script as needed.
 
 Run:
 <br></br>
