@@ -125,11 +125,11 @@ Create error and output logs directory:
 
 These files are not required, but maybe helpful:
 <br></br>
-`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/stop_start.sh`
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/argo_scripts/stop_start_mysql.sh`
 <br></br>
-`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/clean_argo_logs.sh`
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/argo_scripts/clean_argo_logs.sh`
 <br></br>
-`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/clean_singularity_instances.sh`
+`wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/argo_scripts/clean_singularity_instances.sh`
 
 ### Create a symlink to the home directory
 
