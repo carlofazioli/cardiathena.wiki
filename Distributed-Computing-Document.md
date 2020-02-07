@@ -240,12 +240,15 @@ Checkout mysql-on-argo branch:
 <br></br>
 `git checkout mysql-on-argo`
 
+
+Modify the connection string config in /scratch/$USER/cardiathena/database/Connection.py:
+Edit the password field and set the host to the name of the node. ie 'host': 'NODE007',
+
 Download the slurm script:
 <br></br>
 `wget https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/argo/argo_scripts/slurm_script.slurm`
 
-Modify the connection string config in /scratch/$USER/cardiathena/database/Connection.py:
-Edit the password field and set the host to the name of the node. ie 'host': 'NODE007',
+Edit the slurm script as necessary.
 
 Run:
 <br></br>
