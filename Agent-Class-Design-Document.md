@@ -16,6 +16,9 @@ The scope of this project supports the development of several types of agents:
 
   `get_action(partial_state : State) : Action`
 
+* **[Minimizing Agent](https://github.com/c-to-the-fazzy/cardiathena/wiki/Minimizing-Agent):**
+  An agent that aims to take as few points as possible.
+
 * **Random Agent:**
   An agent that makes a random decision based on available legal moves.
 
