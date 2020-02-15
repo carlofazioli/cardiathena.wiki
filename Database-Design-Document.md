@@ -14,12 +14,13 @@ The gameplay database should hold records of game states and player actions.  Ad
     * This would probably imply the existence of a database of players?  How would we structure this?
 
 ## Database
-DBMS: PostgresSql
+DBMS: MySQL
 
 ## Database Schema
 ### Tables
-* `States`: A gm_uuid (uuid) would assigned to each GameManger to link it to its state and action histories. The state_history, action_history, and agent_list(make this uuid also?) would be stored as an integer array. State_history is a multi-dimensional array which also contains a list of the current state and a list of the current score. Primary key: * `gm_uuid` : uuid
-* `end_of_round`: A table that contains all of the end of round scores. Primary key: eor_number : bigserial, Foreign key: gm_uuid
+* `history`: A table that contains game state data. This includes a uuid to link state data to a game. The state of the game, the agent action, and scoring information. 
+
+
 
 ## Functions
 * `run()`: Run as a service, constantly check for connections. 
