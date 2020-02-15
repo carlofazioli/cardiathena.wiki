@@ -16,7 +16,6 @@ The gameplay database should hold records of game states and player actions.  Ad
 ## Database
 DBMS: MySQL
 
-## Database Schema
 ### Tables
 * `history`: A table that contains game state data. This includes a uuid to link state data to a game. The current state of the game (ie in the game of hearts, the location of all the cards), the action(s) taken by the agent, and scoring information for each state of the game. 
 
