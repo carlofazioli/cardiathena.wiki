@@ -28,7 +28,7 @@ DBMS: MySQL
 * `initialize_db()`: Creates a new database, `state_db`, and a new table `history`.
 * `insert_to_database(string: query, string: game_id, json: state, json: action, json:score)`: Inserts state data into the MySQL database. Game_id is converted into a hex string from python's uuid4() and saved as binary data in the database. State(vector), action(vector/int), and score(vector) are converted into python json and saved into the database.
 * `get_data_by_key(int: id_key)`: Fetches individual states using the incrementing key.
-* `get_data_by_uuid(string: uuid)`: Fetches all states from a game.
+* `get_data_by_uuid(string: uuid)`: Fetches individual state using a game's uuid.
 * `extract_uuid(list: game_state)`: Decodes binary uuid into utf-8 and returns the uuid.
 * `extract_state(list: game_state)`: Decodes json into a list and returns state.
 * `extract_action(list: game_state)`: Decodes json into a list and returns action(s).
