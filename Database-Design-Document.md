@@ -18,11 +18,18 @@ DBMS: MySQL
 
 ## Database Schema
 ### Tables
-* `history`: A table that contains game state data. This includes a uuid to link state data to a game. The state of the game, the agent action, and scoring information. 
+* `history`: A table that contains game state data. This includes a uuid to link state data to a game. The current state of the game (ie in the game of hearts, the location of all the cards), the action(s) taken by the agent, and scoring information for each state of the game. 
 
+![](https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/documentation/img/Table_data.png)
 
 
 ## Functions
-* `run()`: Run as a service, constantly check for connections. 
-* `Insert()`: Generates uuid for each gm (GameManager) and inserts data into appropriate tables.
-
+* `connection_to_database()`: Returns a MySQL connection object.
+* `initialize_db()`: Creates a new database, `state_db`, and a new table `history`.
+* `insert_to_database(string: query, string: game_id, json: state, json: action, json:score)`: Inserts state data into the MySQL database. Game_id is converted into a hex string from python's uuid4() and saved as binary data in the database. State(vector), action(vector/int), and score(vector) are converted into python json and saved into the database.
+* `get_data_by_key(int: id_key)`: Fetches individual states using the incrementing key.
+* `get_data_by_uuid(string: uuid)`: Fetches all states from a game.
+* `extract_uuid(list: game_state)`: Decodes binary uuid into utf-8 and returns the uuid.
+* `extract_state(list: game_state)`: Decodes json into a list and returns state.
+* `extract_action(list: game_state)`: Decodes json into a list and returns action(s).
+* `extract_score(list: game_state)`: Decodes json into a list and returns a vector of scores.
