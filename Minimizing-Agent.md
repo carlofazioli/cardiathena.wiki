@@ -4,7 +4,38 @@ Keep in mind the suggestion Carlo gave us at our Friday meeting where we start b
 
 The first implementation of the minimizing agent will aim to keep there points low by looking at what has been played and aiming to not take the trick if their are points down.
 
-Obviously, a player can play a bit better than that if they are aiming to not take points so future implementations should also consider the players that are going to play after them and future tricks. Players can look at what cards have already been played when looking at their partial_state and use that to determine chances of players having specific cards. We might also want to look into having a way to keep track of which players are void in what suit because then you know they might play cards with points when that suit was led. I can not think of any way our players could infer this from our state but I might be wrong about that. Another thing to keep in mind is when the player plays their card to avoid taking a suit, the player will want to aim to get rid of their highest card while still remaining under the current highest card. This will help them in future tricks because they will be less likely to be forced into taking the tricks.
+Obviously, a player can play a bit better than that if they are aiming to not take points so future implementations should also consider the players that are going to play after them and future tricks. 
+
+Players can look at what cards have already been played when looking at their partial_state and use that to determine chances of players having specific cards. 
+
+We might also want to look into having a way to keep track of which players are void in what suit because then you know they might play cards with points when that suit was led. I can not think of any way our players could infer this from our state but I might be wrong about that. 
+
+Another thing to keep in mind is when the player plays their card to avoid taking a suit, the player will want to aim to get rid of their highest card while still remaining under the current highest card. This will help them in future tricks because they will be less likely to be forced into taking the tricks.
 
 ### First version
 `get_action(partial_state : State) : Action` The agent will look through the played cards in the trick to see if any cards with points have been played. If there are cards with points, the player will choose a card that is lower than the current highest card if they can. The agent will randomly choose their cards when passing. 
+
+We could consider this agent which uses the same strategy as above but covers different situations (ie passing, leading, following, and sloughing. Although given that the first iteration of the agent is to be basic, some aspects can be omitted.
+
+## The Low-Layer ( Minimizing Agent ):
+The low-layer plays defensively, and wants to minimize points.
+
+### Passing: 
+Its bad to be holding high cards if there aren’t enough low cards of the same suit. The Low-layer doesn’t consider building void suits in its strategy. 
+<br></br>
+* Method 1: Pass highest cards in trouble suits: suits where the lowest card is higher than any other lowest card in other suits. If the player becomes void, then pass off the next high cards from the next trouble suit.
+* Method 2: Average the face cards in each suit, and pass the highest cards from the suit with the highest average. (J = 11, Q = 12, K = 13, A = 14). Repeat if void.
+
+### Leading: 
+* Case 1: not holding the QS and not in spades trouble (not holding KS or AS or has enough low spades to cover for the KS or AS). 
+
+* Case 2: Has no spades or the QS has been played, lead with the lowest card of any suit. Or lead with the suit that has been played the least.
+      
+### Following:
+Play the highest card that is under the highest card on the table. Otherwise, if the player is the last to play, then play the safest high card.
+
+### Sloughing:
+Use the methods in the passing section to pick the highest card from a trouble suit.
+
+### Problems with the low-layer:
+Since the low-layer often plays lower cards, a situation can arise where the low-layer is left with high cards near the end of a round. 
