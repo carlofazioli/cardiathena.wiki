@@ -22,7 +22,7 @@ DBMS: MySQL
 ![](https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/documentation/img/Table_data.png)
 
 
-## Functions
+### Functions
 * `connection_to_database(): cnx` Returns a MySQL connection object.
 * `initialize_db()`: Creates a new database, `state_db`, and a new table `history`.
 * `insert_to_database(string: query, string: game_id, json: state, json: action, json:score)`: Inserts state data into the MySQL database. Game_id is converted into a hex string from python's uuid4() and saved as binary data in the database. State(vector), action(vector/int), and score(vector) are converted into python json and saved into the database.
