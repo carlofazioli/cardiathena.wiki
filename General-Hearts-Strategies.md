@@ -1,8 +1,9 @@
+General strategies that can be considered for future iterations of the minimizing agent or other agent types.
+
 ## Terms:
 Slough (pronounced “sluff”) : When a player is void of a suit, the player can play anything.
 <br></br>
 Spades Siege: When players attempt to bring out the QS by constantly leading with spades.
-General strategies that can be considered for future iterations of the minimizing agent or other agent types.
 
 ## General Counting Strategies:
 Keep count of what spades card have not been played if the QS is in hand.
