@@ -16,7 +16,7 @@ Another thing to keep in mind is when the player plays their card to avoid takin
 `get_action(partial_state : State) : Action` The agent will look through the played cards in the trick to see if any cards with points have been played. If there are cards with points, the player will choose a card that is lower than the current highest card if they can. The agent will randomly choose their cards when passing. 
 
 #
-We could consider this agent which uses the same strategy as above but covers different situations (ie passing, leading, following, and sloughing). Although given that the first iteration of the agent is to be basic, some aspects can be omitted.
+We could consider this agent which uses the same strategy as above but covers different situations (ie passing, leading, following, and [sloughing](https://github.com/c-to-the-fazzy/cardiathena/wiki/General-Hearts-Strategies#terms)). Although given that the first iteration of the agent is to be basic, some aspects can be omitted.
 
 ## The Low-Layer ( Minimizing Agent ):
 The low-layer plays defensively, and wants to minimize points.
@@ -40,3 +40,5 @@ Use the methods in the passing section to pick the highest card from a trouble s
 
 ### Problems with the low-layer:
 Since the low-layer often plays lower cards, a situation can arise where the low-layer is left with high cards near the end of a round. 
+
+Reference: [Mark's Hearts Strategies](http://mark.random-article.com/hearts/hearts_tips.pdf)
