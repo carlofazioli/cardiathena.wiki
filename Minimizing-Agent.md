@@ -13,7 +13,11 @@ We might also want to look into having a way to keep track of which players are 
 Another thing to keep in mind is when the player plays their card to avoid taking a suit, the player will want to aim to get rid of their highest card while still remaining under the current highest card. This will help them in future tricks because they will be less likely to be forced into taking the tricks.
 
 ### First version
-`get_action(partial_state : State) : Action` The agent will look through the played cards in the trick to see if any cards with points have been played. If there are cards with points, the player will choose a card that is lower than the current highest card if they can. The agent will randomly choose their cards when passing. 
+`get_action(partial_state : State) : Action` The agent will look through the played cards in the trick to see if any cards with points have been played. If there are cards with points, the player will choose a card that is lower than the current highest card if they can. The agent will randomly choose their cards when passing.
+
+`is_lead(partial_state : State) : Boolean` Check if the agent should lead this current trick to properly choose an action based on that information. This function will return true when the agent should lead and will return false when the agent is following another player's lead. To accomplish this, the function will count the cards > 20 in the partial state and determine that this played is leading when the length is four. This is because the last state has finished when all four players have played and now the player needs to start the next trick.
+
+`not_void(partial_state : State) : Boolean` Check if the agent is not void in the suit that was led for this trick. It will return true if it has any playable cards in that suit and will return false if the player is void in that suit. It will call the lead_suit function from the agents adjudicator to determine the range of the suit it should follow if it can.
 
 #
 We could consider this agent which uses the same strategy as above but covers different situations (ie passing, leading, following, and [sloughing](https://github.com/c-to-the-fazzy/cardiathena/wiki/General-Hearts-Strategies#terms)). Although given that the first iteration of the agent is to be basic, some aspects can be omitted.
