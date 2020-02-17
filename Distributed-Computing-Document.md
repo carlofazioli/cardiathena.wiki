@@ -20,23 +20,23 @@ Slurm is Argo's resource manager/job scheduler. Programs that users want to run 
 Partition: Specify priority level by length of time to run, type of node (normal or big mem (>=40GB)), and gpu.
 Priority level : LoPri = up to 5 days, HiPri = up to 12 hours
 
-## Parallelism
-Array Job: A program is ran independently many times. Example that was given was 30000%50 = 50 jobs at a time and up to 30000 times (not a limit).
+## Array jobs and Parallelism
+Array Job: A program is ran independently many times. Example that was given was 30000%50 = 50 jobs at a time and up to 30000 times.
+<br></br>
 Parallel processes: Allows multiple programs to communicate with each other through sockets. Multiple MPI libraries available.
 
 ## Storage
-Two options here: Home directory(on the head node) can store up to 50GB with no time limit. %SCRATCH directory available with unlimited storage however a 120 day time limit is imposed. Jobs can not write to home from a compute node.
+Two options: Home directory(on the head node) can store up to 50GB with no time limit. %SCRATCH directory available with unlimited storage however a 120 day time limit is imposed. Compute nodes, and jobs running on compute nodes, do not have permissions to write to the home directory.
 
-## Containers and Orchestrators
-Singularity container system installed on Argo. Singularity is able to run and pull images from docker hub. A simple docker image was created, pushed to docker hub, and imported into GMU Argo successfully. 
-There isn't a container orchestrator available on Argo. Attempts were made to install kubernetes/docker on Argo but requires root privileges. 
+## Containers
+Singularity containers is installed on Argo. Singularity is able to run and pull images from docker hub.
 
 ## Installing Singularity on a local Windows machine
 Currently not recommended as Singularity is only available up to version 2.4 via Vagrant.
 Argo currently does not support Singularity version 2.4.
 
 ## Installing Singularity on a local Linux machine
-(Optional but can be helpful for testing, skip this section if done only on Argo)
+(Optional but can be helpful for testing, skip to [MySQL server on ARGO](https://github.com/c-to-the-fazzy/cardiathena/wiki/Distributed-Computing-Document#mysql-server-on-argo) if running only on Argo)
 
 ### Install Go
 
