@@ -28,7 +28,7 @@ Its bad to be holding high cards if there aren’t enough low cards of the same 
 * Method 2: Average the face cards in each suit, and pass the highest cards from the suit with the highest average. (J = 11, Q = 12, K = 13, A = 14). Repeat if void.
 
 ### Leading: 
-* Case 1: not holding the QS and not in spades trouble (not holding KS or AS or has enough low spades to cover for the KS or AS). 
+* Case 1: not holding the QS and not in spades trouble (not holding KS or AS or has enough low spades to cover for the KS or AS). Lead with any spades to draw out the QS.
 
 * Case 2: Has no spades or the QS has been played, lead with the lowest card of any suit. Or lead with the suit that has been played the least.
       
