@@ -19,6 +19,8 @@ Another thing to keep in mind is when the player plays their card to avoid takin
 
 `not_void(partial_state : State) : Boolean` Check if the agent is not void in the suit that was led for this trick. It will return true if it has any playable cards in that suit and will return false if the player is void in that suit. It will call the lead_suit function from the agents adjudicator to determine the range of the suit it should follow if it can.
 
+`get_highest_low_card(partial_state : State) : Action` Find the card that is currently winning the trick, find all the player cards lower than that, and choose the highest one. If there are no cards that are lower than the winning card, just play an available card.
+
 #
 We could consider this agent which uses the same strategy as above but covers different situations (ie passing, leading, following, and [sloughing](https://github.com/c-to-the-fazzy/cardiathena/wiki/General-Hearts-Strategies#terms)). Although given that the first iteration of the agent is to be basic, some aspects can be omitted.
 
