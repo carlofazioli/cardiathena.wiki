@@ -30,9 +30,11 @@ DBMS: MySQL
 ![player_table](https://raw.githubusercontent.com/c-to-the-fazzy/cardiathena/mysql-on-argo/documentation/img/player_table.png)
 
 ### Functions
-* `connection_to_database(): cnx` Returns a MySQL connection object.
-* `initialize_db()`: Creates a new database, `state_db`, and a new table `history`.
-* `insert_to_database(string: query, string: game_id, json: state, json: action, json:score)`: Inserts state data into the MySQL database. Game_id is converted into a hex string from python's uuid4() and saved as binary data in the database. State(vector), action(vector/int), and score(vector) are converted into python json and saved into the database.
+* `get_connection(): cnx` Returns a MySQL connection object.
+* `initialize_db()`: Creates a new database, `state_db`.
+* `initialize_table()`: Creates a new tables, `history_table` and `player_table`.
+* `insert_state(string: query, string: game_uuid, json: state, json: action, json:score)`: Inserts state data into the MySQL database. Game_uuid is converted into a hex string from python's uuid4(), and saved as varbinary data in the database. State(vector), action(vector/int), and score(vector) are converted into python json and saved into the database.
+* `insert_to_database(string: query, string: game_uuid, json: players): Game_uuid is converted into a hex string from python's uuid4(), and saved as varbinary data in the database. Players is the list of agent types that participated in the game. Players is converted into python json.
 * `get_data_by_key(int: id_key) : state_data` Fetches individual states using the incrementing key.
 * `get_data_by_uuid(string: uuid): state_data` Fetches individual state using a game's uuid.
 * `extract_uuid(list: game_state): uuid` Decodes binary uuid into utf-8 and returns the uuid.
