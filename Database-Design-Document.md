@@ -36,8 +36,10 @@ DBMS: MySQL
 * `insert_state(string: query, string: game_uuid, json: state, json: action, json:score)`: Inserts state data into the MySQL database. Game_uuid is converted into a hex string from python's uuid4(), and saved as varbinary data in the database. State(vector), action(vector/int), and score(vector) are converted into python json and saved into the database.
 * `insert_players(string: query, string: game_uuid, json: players):` Game_uuid is converted into a hex string from python's uuid4(), and saved as varbinary data in the database. Players is the list of agent types that participated in the game. Players is converted into python json.
 * `get_data_by_key(int: id_key) : state_data` Fetches individual states using the incrementing key.
-* `get_data_by_uuid(string: uuid): state_data` Fetches individual state using a game's uuid.
+* `get_data_by_uuid(string: game_uuid): state_data` Fetches an individual state using a game's uuid.
+* `get_players_by_uuid(string: game_uuid): state_data` Fetches players using a game's uuid.
 * `extract_uuid(list: game_state): uuid` Decodes binary uuid into utf-8 and returns the uuid.
 * `extract_state(list: game_state): state` Decodes json into a list and returns state.
 * `extract_action(list: game_state): action` Decodes json into a list and returns action(s).
 * `extract_score(list: game_state): score` Decodes json into a list and returns a vector of scores.
+* `extract_players(list: game_state): score` Decodes json into a list and returns a vector of players.
