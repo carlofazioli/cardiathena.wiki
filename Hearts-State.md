@@ -22,6 +22,8 @@ We can record the state of all cards in the game using the following encoding.
     * Hidden information - encoded by `0`
 Thus, to extend the example above, when the state vector `[ 13, 2, 1, 24, ...]` is shown to Player 1, the data regarding the `3C` (which is in Player 2's hand) will be 'masked out' to `0`: `[ 13, 0, 1, 24, ...]`
 
+![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/deck_format.png)
+
 # Scores
 
 The state also includes the scores of the four players.  This is just a list of four `int`s.  It is updated at the end of every round.
