@@ -18,13 +18,21 @@ The hearts game state indicates the location of each card through card_deck, use
 
 Functions that return information about the game calculated using the state.
 
-* `current_player() : int` returns which player is currently choosing a card to play. It should be able to calculate who leads when no players have played yet and it should be able to calculate who plays next when at least one player has played already.
+* `current_player(State) : int` returns which player is currently choosing a card to play. It should be able to calculate who leads when no players have played yet and it should be able to calculate who plays next when at least one player has played already.
 
-* `trick_winner() : int` returns which player is currently winning the trick. This only looks at players that have played a card in the trick to determine who has played the current highest card following suit. It needs to be able to find the leading suit to determine who has the highest card.
+* `trick_leader(State) : int` returns and calculates the trick leader from the encoded values from the state.
 
-* `trick_number() : int` returns the current trick number by looking at all the cards that have already been played, dividing them by four, and then adding one. This number should range from one to thirteen.
+* `lead_suit(State) : list<int>` returns the suit of the trick leader.
 
-* `trick_leader() : int` returns and calculates the trick leader from the encoded values from the state. 
+* `cards_of_trick(State) : list<int>` returns all the currently played cards in the trick.
+
+* `trick_winner(State) : int` returns which player is currently winning the trick. This only looks at players that have played a card in the trick to determine who has played the current highest card following suit. It needs to be able to find the leading suit to determine who has the highest card.
+
+* `trick_number(State) : int` returns the current trick number by looking at all the cards that have already been played, dividing them by four, and then adding one. This number should range from one to thirteen.
+
+* `is_passing(State) : boolean` returns true if the players are passing and false if they are not.
+
+* `points(State) : list<int>` returns a list of each players points for the current round.
 
 ## Hearts Game Logic
 
@@ -70,7 +78,15 @@ Functions that the adjudicator will need to enforce the rules of the games.
 
 * `is_finished() : Boolean` returns true if one of the player scores has reached one hundred or greater.
 
-* `agent_turn() : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. If all four players have passed their cards, the player that owns the two of clubs is found (done by using the number found in index 0 of the deck list) and they received a masked state that only allows them to play the two of clubs. Returns the number of the player that should play and the masked state they should receive.
+* `agent_turn(State) : int, state` - determines the player whose turn it is by using the information from the state. This function masks the current state so the player can receive a form they are allowed to see. If all four players have passed their cards, the player that owns the two of clubs is found (done by using the number found in index 0 of the deck list) and they received a masked state that only allows them to play the two of clubs. Returns the number of the player that should play and the masked state they should receive.
+
+* `update_score(State) : None` uses the points to update the score at the end of a round.
+
+* `pass_cards(Action, int, State) : None` takes the action of a player and calculates who to pass it to by using pass_type from the passed in State. After the function knows who to pass to, it gives the proper cards to that player.
+
+* `end_of_trick(State) : None` handles the end of a trick by finding the winner and giving them the cards from the trick.
+
+* `new_round(State) : None` handles the end of a round by updating the score, reshuffling the deck, and changing the pass_type.
 
 ![](https://github.com/c-to-the-fazzy/cardiathena/blob/master/documentation/img/Masking_tech.jpg)
 
