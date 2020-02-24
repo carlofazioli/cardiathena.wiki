@@ -2,6 +2,19 @@
 
 The Game Adjudicator is basically an input-output function which takes a current [state](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#state), together with player [actions](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document#actions), and produces a subsequent state.
 
+# Adjudicator Functions
+The basic structure of the adjudicator. These functions will be specialized to work with different games.
+
+* `start_game() : list<Agent>` is in charge of setting up the state to be ready for the agents so they can begin playing the game.
+
+* `step_game(action: Action): state` - receives actions from one or more agents and updates the state based on that information.
+
+* `get_state() : State` returns the state variable.
+
+* `is_finished() : Boolean` returns true if the game has reached its end.
+
+* `agent_turn(State) : int, state` - determines the player whose turn it is by using the information from the state and creates a masked copy of the current state so the player does not have access to information it should not know.
+
 # Data Types
 
 ## Hearts State
