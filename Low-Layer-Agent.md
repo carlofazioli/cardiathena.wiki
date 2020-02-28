@@ -17,11 +17,23 @@ The first version of Minimizing Agent will focus on implementing a basic strateg
 
 `get_action(partial_state : State) : Action` The agent will look through the played cards in the trick to see if any cards with points have been played. If there are cards with points, the player will choose a card that is lower than the current highest card if they can. The agent will randomly choose their cards when passing.
 
+`select_card(partial_state: HeartsState):` The agent will check to see if it's leading and choose whether to play with spades in order to try and lure out the Queen. If it does not choose to lead with spades, then it will lead with a low non-spades card. If the agent is not leading, then checks are performed to see whether it is void in the suit or not. If it is not void in the suit then the agent will pick the lowest card it can, otherwise it will try and slough off high cards from trouble suits.
+
 `is_lead(partial_state : State) : Boolean` Check if the agent should lead this current trick to properly choose an action based on that information. This function will return true when the agent should lead and will return false when the agent is following another player's lead. To accomplish this, the function will count the cards > 20 in the partial state and determine that this played is leading when the length is four. This is because the last state has finished when all four players have played and now the player needs to start the next trick.
 
 `not_void(partial_state : State) : Boolean` Check if the agent is not void in the suit that was led for this trick. It will return true if it has any playable cards in that suit and will return false if the player is void in that suit. It will call the lead_suit function from the agents adjudicator to determine the range of the suit it should follow if it can.
 
 `get_highest_low_card(partial_state : State) : Action` Find the card that is currently winning the trick, find all the player cards lower than that, and choose the highest one. If there are no cards that are lower than the winning card, just play an available card.
+
+`sort_suits(partial_state: HeartsState):` All of the cards in the agents hand are sorted by suit and returned to the caller of this function.
+
+`passing_smart_sequence(partial_state: HeartsState):` The unused passing function that represents Method 1. It passes cards from a trouble suit where the lowest card is higher than any other lowest card in any other suit. If the player becomes void, then pass off the next high cards from the next trouble suit.
+
+`passing_smart_facevalues(partial_state: HeartsState):` The used passing function that represents Method 2. It averages the face cards in each suit, and passes the highest cards from the suit with the highest average. (J = 11, Q = 12, K = 13, A = 14). Repeat if void. 
+
+`pick_trouble_card_suit(self, sorted_hands):` A helper function for `spade_lead_check(self, partial_state: HeartsState):`, it picks the suit with the greatest amount of cards.
+
+`has_qs_been_played(self, partial_state: HeartsState):` This function will return true if the queen has been played, false otherwise.
 
 ### Second version
 
