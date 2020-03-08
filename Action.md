@@ -1,0 +1,2 @@
+# Purpose
+The action is created by an agent after they have looked at the current [state](https://github.com/c-to-the-fazzy/cardiathena/wiki/State) in a form that they are allowed to view. Each type of agent will have its own strategies when determining how to react to a given state. This action is received by the [adjudicator](https://github.com/c-to-the-fazzy/cardiathena/wiki/Game-Adjudicator-Class-Design-Document) and used to update the state.
